@@ -5,6 +5,13 @@
 .nitro-panel-gpu { color: {{green}}; }
 .nitro-panel-gpu.nitro-hot-text { color: {{red}}; }
 
+/* barra lateral (Dash to Panel vertical): empilha, centraliza e usa a largura toda (ver vertical.js) */
+.dashtopanelMainPanel.vertical .nitro-panel { -nitro-vertical: 1px; }
+#panel.dashtopanelMainPanel.vertical .panel-button.nitro-panel-button { -natural-hpadding: 0; -minimum-hpadding: 0; }
+#panel.dashtopanelMainPanel.vertical .panel-button.nitro-panel-button .nitro-panel { padding: 8px 0; }
+#panel.dashtopanelMainPanel.vertical .panel-button.nitro-panel-button .nitro-panel-icon { padding: 0; margin: 0; }
+#panel.dashtopanelMainPanel.vertical .nitro-panel-label { text-align: center; }
+
 /* cores por modo (ícone do painel, avatar, pílula, tile ativo) */
 .nitro-panel-icon.nitro-eco { color: {{green}}; }
 .nitro-panel-icon.nitro-quiet { color: {{teal}}; }

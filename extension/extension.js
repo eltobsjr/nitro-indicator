@@ -18,6 +18,7 @@ import {parseItems, sizeOf, DEFAULT_PANEL} from './layout.js';
 import {GridMenuLayout} from './grid.js';
 import {buildTile} from './tiles.js';
 import {buildPiece} from './pieces.js';
+import {followPanelOrientation} from './vertical.js';
 import {InputWatcher, PeripheralsSection, PeripheralsDialog, describeClutterEvent, listInputDevices, KIND_ICON} from './peripherals.js';
 import {initStore, loadModes, activeModeId} from './store.js';
 import {
@@ -141,6 +142,8 @@ class Indicator extends PanelMenu.Button {
         this._panelMode = new St.Label({style_class: 'nitro-panel-label nitro-panel-mode', y_align: Clutter.ActorAlign.CENTER});
         this._panelFan = new St.Label({style_class: 'nitro-panel-label nitro-panel-fan', y_align: Clutter.ActorAlign.CENTER});
         this._panelPower = new St.Label({style_class: 'nitro-panel-label nitro-panel-power', y_align: Clutter.ActorAlign.CENTER});
+        this._isVertical = followPanelOrientation(box,
+            [this._panelLabel, this._panelGpu, this._panelMode, this._panelFan, this._panelPower]);
         this.add_child(box);
 
         this._buildMenu();
@@ -160,6 +163,14 @@ class Indicator extends PanelMenu.Button {
         this._applyLayout();
         this._applyPanel();
         this._refreshPanel();
+    }
+
+    // O ButtonBox mede a altura sem considerar a largura; na barra lateral os rótulos quebram linha,
+    // então a altura sai da largura que o Dash to Panel fixa no botão
+    vfunc_get_preferred_height(forWidth) {
+        if (!this._isVertical?.())
+            return super.vfunc_get_preferred_height(forWidth);
+        return this._panelBox.get_preferred_height(this.min_width_set ? this.min_width : forWidth);
     }
 
     // Timer de uma vez que some sozinho no destroy()
