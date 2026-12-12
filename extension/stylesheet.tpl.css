@@ -25,7 +25,7 @@
 .nitro-item:hover, .nitro-item:focus { background-color: transparent; }
 
 /* cartão do topo */
-.nitro-head { spacing: 12px; padding: 8px 0 10px; }
+.nitro-head { spacing: 12px; padding: 10px 12px; margin-bottom: 8px; border-radius: 16px; background-color: rgba({{base.rgb}}, 0.72); border: 1px solid rgba({{text.rgb}}, 0.10); }
 .nitro-avatar {
     width: 44px;
     height: 44px;
@@ -55,7 +55,7 @@
 .nitro-pill.nitro-turbo { background-color: rgba({{red.rgb}}, 0.2); color: {{red}}; }
 
 /* seletor segmentado: o trilho é um fundo de seção, só o item marcado recebe a cor do token */
-.nitro-seg { spacing: 4px; padding: 4px; border-radius: 12px; background-color: rgba({{surface0.rgb}}, 0.45); }
+.nitro-seg { spacing: 4px; padding: 4px; border-radius: 12px; background-color: rgba({{crust.rgb}}, 0.55); }
 .nitro-seg-btn {
     padding: 9px 2px 7px;
     border-radius: 8px;
@@ -89,15 +89,16 @@
 .nitro-section {
     spacing: 7px;
     padding: 10px 12px 12px;
-    border-radius: 12px;
-    background-color: rgba({{surface0.rgb}}, 0.45);
+    border-radius: 16px;
+    background-color: rgba({{base.rgb}}, 0.72);
+    border: 1px solid rgba({{text.rgb}}, 0.10);
 }
 .nitro-section-title { font-weight: 700; font-size: 0.86em; color: {{lavender}}; padding-bottom: 6px; }
 .nitro-note { font-size: 0.82em; color: {{overlay1}}; }
 
 /* sensores: peças em grade 2×2 */
 .nitro-tiles { spacing: 6px; }
-.nitro-tile { padding: 9px 12px 11px; border-radius: 12px; background-color: rgba({{surface0.rgb}}, 0.45); }
+.nitro-tile { padding: 9px 12px 11px; border-radius: 16px; background-color: rgba({{base.rgb}}, 0.72); border: 1px solid rgba({{text.rgb}}, 0.10); }
 .nitro-tile-name { font-size: 0.82em; color: {{subtext0}}; }
 .nitro-tile-line { spacing: 3px; }
 .nitro-tile-value { font-size: 1.5em; font-weight: 800; font-feature-settings: "tnum"; color: {{text}}; }
@@ -147,7 +148,7 @@
 .nitro-modeline {
     padding: 7px 10px;
     border-radius: 10px;
-    background-color: rgba({{surface0.rgb}}, 0.45);
+    background-color: rgba({{crust.rgb}}, 0.55);
     color: {{subtext0}};
     border: 1px solid transparent;
     transition-duration: 140ms;
@@ -197,9 +198,9 @@
 /* limite de carga: linha clicável com interruptor */
 .nitro-toggle {
     padding: 9px 12px;
-    border-radius: 12px;
-    background-color: rgba({{surface0.rgb}}, 0.45);
-    border: 1px solid transparent;
+    border-radius: 16px;
+    background-color: rgba({{base.rgb}}, 0.72);
+    border: 1px solid rgba({{text.rgb}}, 0.10);
     transition-duration: 140ms;
 }
 .nitro-toggle:hover { background-color: {{surface1}}; }
@@ -210,7 +211,7 @@
 .nitro-hint { padding-top: 6px; color: {{yellow}}; }
 
 /* histórico de temperatura */
-.nitro-history { spacing: 4px; margin-top: 6px; padding: 8px 12px 10px; border-radius: 12px; background-color: rgba({{surface0.rgb}}, 0.45); }
+.nitro-history { spacing: 4px; margin-top: 6px; padding: 8px 12px 10px; border-radius: 16px; background-color: rgba({{base.rgb}}, 0.72); border: 1px solid rgba({{text.rgb}}, 0.10); }
 .nitro-history-legend { spacing: 10px; }
 .nitro-legend-cpu { font-size: 0.76em; font-weight: 700; color: {{peach}}; }
 .nitro-legend-gpu { font-size: 0.76em; font-weight: 700; color: {{green}}; }
@@ -228,9 +229,9 @@
 .nitro-accordion { spacing: 6px; }
 .nitro-accordion-button {
     padding: 8px 10px 8px 12px;
-    border-radius: 12px;
-    background-color: rgba({{surface0.rgb}}, 0.45);
-    border: 1px solid transparent;
+    border-radius: 16px;
+    background-color: rgba({{base.rgb}}, 0.72);
+    border: 1px solid rgba({{text.rgb}}, 0.10);
     transition-duration: 140ms;
 }
 .nitro-accordion-button:hover { background-color: {{surface1}}; }
@@ -240,8 +241,9 @@
 .nitro-accordion-bar {
     spacing: 2px;
     padding: 0 4px 0 0;
-    border-radius: 12px;
-    background-color: rgba({{surface0.rgb}}, 0.45);
+    border-radius: 16px;
+    background-color: rgba({{base.rgb}}, 0.72);
+    border: 1px solid rgba({{text.rgb}}, 0.10);
 }
 .nitro-accordion-hit { padding: 8px 6px 8px 12px; border-radius: 12px; border: 1px solid transparent; }
 .nitro-accordion-hit:hover { background-color: {{surface1}}; }
@@ -264,7 +266,7 @@
 .nitro-periph-chip:active { background-color: {{green}}; color: {{crust}}; box-shadow: 0 0 8px rgba({{green.rgb}}, 0.7); }
 
 .nitro-periph-list { spacing: 2px; padding-bottom: 6px; }
-.nitro-periph-row { spacing: 8px; padding: 5px 10px; border-radius: 10px; background-color: rgba({{surface0.rgb}}, 0.45); }
+.nitro-periph-row { spacing: 8px; padding: 5px 10px; border-radius: 10px; background-color: rgba({{crust.rgb}}, 0.55); }
 .nitro-periph-icon { color: {{subtext0}}; }
 .nitro-periph-name { font-size: 0.86em; color: {{text}}; }
 .nitro-periph-dot { width: 8px; height: 8px; border-radius: 100px; background-color: {{surface2}}; transition-duration: 120ms; }

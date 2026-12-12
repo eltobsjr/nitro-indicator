@@ -7,6 +7,9 @@ Todas as mudanças relevantes do projeto ficam aqui. O formato segue o
 
 ## [Não lançado]
 
+### Alterado
+- Popup em blocos de vidro (cabeçalho, seções, sensores, histórico, limite de carga, modos e periféricos) seguindo o Design v1 com a camada Vidro; cores de perfil mantidas.
+
 ## [0.5.0] - 2026-11-01
 
 ### Adicionado
