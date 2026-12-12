@@ -311,7 +311,12 @@ export class PeripheralsSection {
         head.add_child(this._chevron);
         this._toggle = new St.Button({child: head, style_class: 'nitro-accordion-button', x_expand: true, can_focus: true,
             accessible_name: _('Peripherals')});
-        this._toggle.connect('clicked', () => this._settings.set_boolean('peripherals-expanded', !this._settings.get_boolean('peripherals-expanded')));
+        this._toggle.connect('clicked', () => {
+            const open = !this._settings.get_boolean('peripherals-expanded');
+            if (open)
+                this._settings.set_boolean('modes-expanded', false);
+            this._settings.set_boolean('peripherals-expanded', open);
+        });
         this.actor.add_child(this._toggle);
 
         this._body = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, style_class: 'nitro-accordion-body', x_expand: true});

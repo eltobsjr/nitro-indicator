@@ -237,7 +237,8 @@
 }
 .nitro-accordion-button:hover { background-color: {{surface1}}; }
 .nitro-accordion-button:focus { border-color: {{accent}}; }
-.nitro-accordion-button:checked { background-color: rgba({{surface0.rgb}}, 0.7); }
+/* aberto: o mesmo vidro do fechado, como o acordeão de Modos */
+.nitro-accordion-button:checked { background-color: rgba({{base.rgb}}, 0.72); }
 /* barra com dois botões (abrir/fechar e engrenagem): o fundo fica na barra */
 .nitro-accordion-bar {
     spacing: 2px;

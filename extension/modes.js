@@ -33,7 +33,13 @@ export class ModesSection {
         head.add_child(new St.Widget({x_expand: true}));
         this._toggle = new St.Button({child: head, style_class: 'nitro-accordion-hit', x_expand: true, can_focus: true,
             accessible_name: _('Modes')});
-        const flip = () => settings.set_boolean('modes-expanded', !settings.get_boolean('modes-expanded'));
+        // um acordeão aberto por vez: abrir Modos fecha Periféricos (o popup não passa da tela)
+        const flip = () => {
+            const open = !settings.get_boolean('modes-expanded');
+            if (open)
+                settings.set_boolean('peripherals-expanded', false);
+            settings.set_boolean('modes-expanded', open);
+        };
         this._toggle.connect('clicked', flip);
         const gear = new St.Button({style_class: 'nitro-gear', can_focus: true, y_align: Clutter.ActorAlign.CENTER,
             accessible_name: _('Edit modes…'), child: new St.Icon({gicon: gi('emblem-system-symbolic'), icon_size: 16})});
@@ -128,7 +134,9 @@ export class ModesSection {
         inner.add_child(new St.Label({text: m.name, style_class: 'nitro-modename', y_align: Clutter.ActorAlign.CENTER}));
         const sum = new St.Label({text: this._busy === m.id ? _('Applying…') : summary(m, this._profiles, _),
             style_class: 'nitro-modesum', x_expand: true, y_align: Clutter.ActorAlign.CENTER});
+        // a descrição quebra em até duas linhas em vez de cortar no meio
         sum.clutter_text.ellipsize = ELLIPSIZE_END;
+        sum.clutter_text.line_wrap = true;
         inner.add_child(sum);
         const line = new St.Button({style_class: 'nitro-modeline', child: inner, x_expand: true, can_focus: true,
             reactive: this._busy === null, accessible_name: m.name});

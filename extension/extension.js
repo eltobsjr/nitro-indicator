@@ -810,7 +810,7 @@ class Indicator extends PanelMenu.Button {
             activeMode: activeModeId(), modes: modes.map(x => ({id: x.id, name: x.name})),
             devices: this._tiles2['peripherals:2x1'] ? listInputDevices().map(dv => ({icon: KIND_ICON[dv.kind] ?? KIND_ICON.other})) : [],
             history: this._history,
-            historyRange: temps.length ? _('%d–%d °C · last 3 min').replace('%d', Math.min(...temps)).replace('%d', Math.max(...temps)) : _('collecting…'),
+            historyRange: temps.length ? _('%d–%d °C · last 3 min').replace('%d', Math.round(Math.min(...temps))).replace('%d', Math.round(Math.max(...temps))) : _('collecting…'),
             status: this._statusList(),
             curve: loadCurve(),
         };
@@ -855,7 +855,7 @@ class Indicator extends PanelMenu.Button {
             return;
         const temps = this._history.flat().filter(v => v !== null);
         this._historyRange.text = temps.length
-            ? _('%d–%d °C · last 3 min').replace('%d', Math.min(...temps)).replace('%d', Math.max(...temps))
+            ? _('%d–%d °C · last 3 min').replace('%d', Math.round(Math.min(...temps))).replace('%d', Math.round(Math.max(...temps)))
             : _('collecting…');
         this._chart.queue_repaint();
     }
