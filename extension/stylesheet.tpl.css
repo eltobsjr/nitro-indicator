@@ -93,13 +93,13 @@
     background-color: rgba({{base.rgb}}, 0.72);
     border: 1px solid rgba({{text.rgb}}, 0.10);
 }
-.nitro-section-title { font-weight: 700; font-size: 0.86em; color: {{lavender}}; padding-bottom: 6px; }
+.nitro-section-title { font-weight: 800; font-size: 0.72em; letter-spacing: 1px; color: {{overlay1}}; padding-bottom: 6px; }
 .nitro-note { font-size: 0.82em; color: {{overlay1}}; }
 
 /* sensores: peças em grade 2×2 */
 .nitro-tiles { spacing: 6px; }
 .nitro-tile { padding: 9px 12px 11px; border-radius: 16px; background-color: rgba({{base.rgb}}, 0.72); border: 1px solid rgba({{text.rgb}}, 0.10); }
-.nitro-tile-name { font-size: 0.82em; color: {{subtext0}}; }
+.nitro-tile-name { font-size: 0.7em; font-weight: 800; letter-spacing: 1px; color: {{overlay1}}; }
 .nitro-tile-line { spacing: 3px; }
 .nitro-tile-value { font-size: 1.5em; font-weight: 800; font-feature-settings: "tnum"; color: {{text}}; }
 .nitro-tile-unit { font-size: 0.82em; font-weight: 700; color: {{subtext0}}; padding-bottom: 3px; }
@@ -186,8 +186,9 @@
 .nitro-addmode {
     padding: 7px 10px;
     border-radius: 12px;
-    border: 1px solid {{surface2}};
-    color: {{subtext0}};
+    background-color: rgba({{surface0.rgb}}, 0.9);
+    border: 1px solid rgba({{text.rgb}}, 0.10);
+    color: {{text}};
     font-size: 0.82em;
     font-weight: 700;
     text-align: center;
@@ -219,7 +220,7 @@
     height: 56px;
     -nitro-cpu: {{peach}};
     -nitro-gpu: {{green}};
-    -nitro-grid: rgba({{overlay1.rgb}}, 0.22);
+    -nitro-grid: rgba({{overlay1.rgb}}, 0);
 }
 
 /* rolagem do corpo do menu (o cartão do topo fica fixo) */
@@ -251,7 +252,7 @@
 .nitro-accordion-chevron-btn { padding: 8px 6px; border-radius: 8px; }
 .nitro-accordion-chevron-btn:hover { background-color: {{surface1}}; }
 .nitro-accordion-head { spacing: 10px; }
-.nitro-accordion-title { font-weight: 700; font-size: 0.86em; color: {{lavender}}; }
+.nitro-accordion-title { font-weight: 800; font-size: 0.92em; color: {{text}}; }
 .nitro-accordion-chevron { color: {{subtext0}}; }
 .nitro-accordion-body { spacing: 0; }
 .nitro-periph-strip { spacing: 6px; }

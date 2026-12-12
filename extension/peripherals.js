@@ -12,6 +12,7 @@ import * as ModalDialog from 'resource:///org/gnome/shell/ui/modalDialog.js';
 
 import {readText} from './utils.js';
 import {parseInputDevices, padState, findSdlMapping} from './devices.js';
+import {gi} from './glassicons.js';
 
 export const listInputDevices = () => parseInputDevices(readText('/proc/bus/input/devices') ?? '', _);
 
@@ -376,7 +377,7 @@ export class PeripheralsSection {
     _add(kind, name, percentage, wireless) {
         this._list.add_child(this._row(kind, name, percentage, wireless));
         const low = percentage !== null && percentage <= 20;
-        const icon = new St.Icon({icon_name: KIND_ICON[kind] ?? KIND_ICON.other, icon_size: 16,
+        const icon = new St.Icon({gicon: gi(KIND_ICON[kind] ?? KIND_ICON.other), icon_size: 16,
             style_class: `nitro-periph-chip ${low ? 'nitro-periph-low' : ''}`, accessible_name: name});
         this._strip.add_child(icon);
         this._dots.get(kind).push(icon);
@@ -384,7 +385,7 @@ export class PeripheralsSection {
 
     _row(kind, name, percentage, wireless) {
         const row = new St.BoxLayout({style_class: 'nitro-periph-row', x_expand: true});
-        row.add_child(new St.Icon({icon_name: KIND_ICON[kind] ?? KIND_ICON.other, icon_size: 16, style_class: 'nitro-periph-icon', y_align: Clutter.ActorAlign.CENTER}));
+        row.add_child(new St.Icon({gicon: gi(KIND_ICON[kind] ?? KIND_ICON.other), icon_size: 16, style_class: 'nitro-periph-icon', y_align: Clutter.ActorAlign.CENTER}));
         const label = new St.Label({text: name, style_class: 'nitro-periph-name', x_expand: true, y_align: Clutter.ActorAlign.CENTER});
         label.clutter_text.ellipsize = 3;
         row.add_child(label);
@@ -487,7 +488,7 @@ class PeripheralsDialog extends ModalDialog.ModalDialog {
         listBatteries(list => {
             for (const b of list) {
                 const chip = new St.BoxLayout({style_class: 'nitro-chip nitro-tester-bat'});
-                chip.add_child(new St.Icon({icon_name: KIND_ICON[b.kind] ?? KIND_ICON.other, icon_size: 14}));
+                chip.add_child(new St.Icon({gicon: gi(KIND_ICON[b.kind] ?? KIND_ICON.other), icon_size: 14}));
                 chip.add_child(new St.Label({text: ` ${b.name} · ${b.percentage}%`}));
                 this._battery.add_child(chip);
             }

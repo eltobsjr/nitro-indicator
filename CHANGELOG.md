@@ -9,6 +9,7 @@ Todas as mudanças relevantes do projeto ficam aqui. O formato segue o
 
 ### Alterado
 - Popup em blocos de vidro (cabeçalho, seções, sensores, histórico, limite de carga, modos e periféricos) seguindo o Design v1 com a camada Vidro; cores de perfil mantidas.
+- Títulos de seção em caixa alta, Perfil e Ventoinhas em blocos próprios, ícones do desenho (`icons/glass`, `glassicons.js`) e histórico sem grade.
 
 ## [0.5.0] - 2026-11-01
 

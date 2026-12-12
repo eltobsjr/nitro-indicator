@@ -6,6 +6,7 @@ import Clutter from 'gi://Clutter';
 import St from 'gi://St';
 
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
+import {gi} from './glassicons.js';
 
 const ELLIPSIZE_END = 3;
 
@@ -107,7 +108,7 @@ function toggleTile(icon, name, wide, onToggle) {
     const c = r.inner;
     if (!wide)
         c.add_style_class_name('nitro-t-small');
-    const ic = new St.Icon({icon_name: icon, icon_size: 16, style_class: 'nitro-t-toggle-icon'});
+    const ic = new St.Icon({gicon: gi(icon), icon_size: 16, style_class: 'nitro-t-toggle-icon'});
     const top = box('', false);
     top.add_child(new St.Bin({child: ic, style_class: 'nitro-t-toggle-ic'}));
     c.add_child(top);
@@ -238,7 +239,7 @@ export function buildTile(id, size, ctx) {
             c.add_child(name);
             return {actor: r.actor, update: d => {
                 const p = d.profiles.find(x => x.id === d.profile);
-                icon.icon_name = p?.icon ?? 'power-profile-balanced-symbolic';
+                icon.gicon = gi(p?.icon ?? 'power-profile-balanced-symbolic');
                 name.text = p?.label ?? '—';
                 name.style_class = `nitro-t-value nitro-t-${p?.cls ?? 'turbo'}`;
                 r.actor.accessible_name = `${_('Profile')}: ${name.text}. ${_('tap to change')}`;
@@ -259,7 +260,7 @@ export function buildTile(id, size, ctx) {
             const short = {auto: _('Auto (short)'), max: _('Max (short)'), curve: _('Curve (short)')};
             return {actor: r.actor, update: d => {
                 const f = d.fans.find(x => x.id === d.fan);
-                icon.icon_name = f?.icon ?? 'weather-windy-symbolic';
+                icon.gicon = gi(f?.icon ?? 'weather-windy-symbolic');
                 name.text = short[f?.id] ?? f?.label ?? '—';
                 name.style_class = `nitro-t-value nitro-t-${f?.cls ?? 'balanced'}`;
             }};
@@ -359,7 +360,7 @@ export function buildTile(id, size, ctx) {
         const head = box('nitro-t-head', false);
         head.add_child(text('nitro-t-label', _('Modes'), {x_expand: true}));
         const gear = new St.Button({style_class: 'nitro-t-mini', can_focus: true, accessible_name: _('Edit modes…'),
-            child: new St.Icon({icon_name: 'emblem-system-symbolic', icon_size: 12})});
+            child: new St.Icon({gicon: gi('emblem-system-symbolic'), icon_size: 12})});
         gear.connect('clicked', () => ctx.openPrefs());
         head.add_child(gear);
         c.add_child(head);
@@ -397,7 +398,7 @@ export function buildTile(id, size, ctx) {
             sig = s;
             icons.destroy_all_children();
             for (const dev of d.devices.slice(0, 6))
-                icons.add_child(new St.Icon({icon_name: dev.icon, icon_size: 14, style_class: 'nitro-periph-chip'}));
+                icons.add_child(new St.Icon({gicon: gi(dev.icon), icon_size: 14, style_class: 'nitro-periph-chip'}));
         }};
     }
     case 'gpuapps': {
@@ -458,7 +459,7 @@ function segTile(title, ctx, cols, options, current, onPick, stacked = false) {
             buttons = new Map();
             opts.forEach((o, i) => {
                 const inner = box('nitro-t-segin', !!cols || stacked);
-                inner.add_child(new St.Icon({icon_name: o.icon, icon_size: 14, x_align: Clutter.ActorAlign.CENTER}));
+                inner.add_child(new St.Icon({gicon: gi(o.icon), icon_size: 14, x_align: Clutter.ActorAlign.CENTER}));
                 inner.add_child(text('nitro-t-seglabel', o.label, {x_align: Clutter.ActorAlign.CENTER}));
                 const b = new St.Button({child: inner, style_class: 'nitro-t-segbtn', can_focus: true, x_expand: true, y_expand: true,
                     accessible_name: o.label});

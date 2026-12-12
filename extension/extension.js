@@ -21,6 +21,7 @@ import {buildPiece} from './pieces.js';
 import {followPanelOrientation} from './vertical.js';
 import {InputWatcher, PeripheralsSection, PeripheralsDialog, describeClutterEvent, listInputDevices, KIND_ICON} from './peripherals.js';
 import {initStore, loadModes, activeModeId} from './store.js';
+import {gi} from './glassicons.js';
 import {
     readText, readInt, writeText, execAsync, findHwmon, findNvidia, findPowerSupply, onAc, machineName,
     fanBackend, fanState, batteryLimitFile, PPD_OF, ppdIntegrated, gamemodeState, setGamemode, loadCurve,
@@ -62,7 +63,7 @@ const MODES = [
 const FANS = [
     {id: 'auto', label: () => _('Auto'), icon: 'weather-windy-symbolic', cls: 'balanced'},
     {id: 'max', label: () => _('Max'), icon: 'weather-storm-symbolic', cls: 'turbo'},
-    {id: 'curve', label: () => _('Curve'), icon: 'power-profile-balanced-symbolic', cls: 'perf'},
+    {id: 'curve', label: () => _('Curve'), icon: 'power-profile-performance-symbolic', cls: 'perf'},
 ];
 
 // O gamemoded avisa por D-Bus (ClientCount) quando um jogo abre e fecha
@@ -303,9 +304,9 @@ class Indicator extends PanelMenu.Button {
         this._body.add_child(this._hiddenBox);
 
         // ---- perfil ----
-        const profile = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true});
+        const profile = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true, style_class: 'nitro-section'});
         this._titles = {};
-        this._titles.profile = new St.Label({text: _('Profile'), style_class: 'nitro-section-title'});
+        this._titles.profile = new St.Label({text: _('Profile').toLocaleUpperCase(), style_class: 'nitro-section-title'});
         profile.add_child(this._titles.profile);
         const seg = this._segmented(this._modes, id => this._apply(id, true), false);
         this._tiles = seg.tiles;
@@ -314,9 +315,9 @@ class Indicator extends PanelMenu.Button {
         this._section('profile').add_child(profile);
 
         // ---- ventoinhas ----
-        const fan = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true});
+        const fan = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true, style_class: 'nitro-section'});
         const fanHead = new St.BoxLayout({x_expand: true});
-        fanHead.add_child(new St.Label({text: _('Fans'), style_class: 'nitro-section-title', x_expand: true}));
+        fanHead.add_child(new St.Label({text: _('Fans').toLocaleUpperCase(), style_class: 'nitro-section-title', x_expand: true}));
         this._fanNote = new St.Label({style_class: 'nitro-note', y_align: Clutter.ActorAlign.CENTER});
         fanHead.add_child(this._fanNote);
         fan.add_child(fanHead);
@@ -333,7 +334,7 @@ class Indicator extends PanelMenu.Button {
         // ---- bateria: limite de carga ----
         this._batteryItem = this._section('battery');
         const bat = new St.BoxLayout({style_class: 'nitro-toggle-row', x_expand: true});
-        bat.add_child(new St.Icon({icon_name: 'battery-level-80-symbolic', icon_size: 16, style_class: 'nitro-toggle-icon', y_align: Clutter.ActorAlign.CENTER}));
+        bat.add_child(new St.Icon({gicon: gi('battery-level-80-symbolic'), icon_size: 16, style_class: 'nitro-toggle-icon', y_align: Clutter.ActorAlign.CENTER}));
         const batText = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true, y_align: Clutter.ActorAlign.CENTER});
         batText.add_child(new St.Label({text: _('Limit charge to 80%'), style_class: 'nitro-toggle-name'}));
         this._batteryNote = new St.Label({style_class: 'nitro-modesum'});
@@ -349,8 +350,8 @@ class Indicator extends PanelMenu.Button {
 
         // ---- sensores ----
         const sensors = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true});
-        this._titles.sensors = new St.Label({text: _('Sensors'), style_class: 'nitro-section-title'});
-        sensors.add_child(this._titles.sensors);
+        this._titles.sensors = new St.Label({text: _('Sensors').toLocaleUpperCase(), style_class: 'nitro-section-title'});
+        // sem título solto: no desenho os sensores são blocos independentes
         const grid = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, style_class: 'nitro-tiles', x_expand: true});
         this._sensorGrid = grid;
         this._rows = {};
@@ -492,7 +493,7 @@ class Indicator extends PanelMenu.Button {
                 style_class: horizontal ? 'nitro-seg-inline' : 'nitro-seg-stack',
                 x_expand: true, x_align: Clutter.ActorAlign.CENTER,
             });
-            const icon = new St.Icon({icon_name: it.icon, icon_size: 18, style_class: 'nitro-seg-icon', x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER});
+            const icon = new St.Icon({gicon: gi(it.icon), icon_size: 18, style_class: 'nitro-seg-icon', x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER});
             inner.add_child(icon);
             inner.add_child(new St.Label({text: it.label(), style_class: 'nitro-seg-label', x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER}));
             const tile = new St.Button({style_class: `nitro-seg-btn nitro-${it.cls}`, child: inner, x_expand: true, can_focus: true, accessible_name: it.label()});
@@ -537,7 +538,7 @@ class Indicator extends PanelMenu.Button {
     _tile(name) {
         const box = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, style_class: 'nitro-tile', x_expand: true});
         const top = new St.BoxLayout({x_expand: true});
-        top.add_child(new St.Label({text: name, style_class: 'nitro-tile-name', x_expand: true}));
+        top.add_child(new St.Label({text: String(name).toLocaleUpperCase(), style_class: 'nitro-tile-name', x_expand: true}));
         // selo de limitação (temperatura/energia): ocupa o canto vazio, não uma linha nova
         const flag = new St.Label({style_class: 'nitro-flag', visible: false, y_align: Clutter.ActorAlign.CENTER});
         top.add_child(flag);
@@ -627,7 +628,7 @@ class Indicator extends PanelMenu.Button {
     _refreshPanel() {
         const p = this._readProfile();
         const mode = MODES.find(m => m.id === p);
-        this._panelIcon.icon_name = mode?.icon ?? 'power-profile-balanced-symbolic';
+        this._panelIcon.gicon = gi(mode?.icon ?? 'power-profile-balanced-symbolic');
         this._panelIcon.style_class = `system-status-icon nitro-panel-icon nitro-${mode?.cls ?? 'turbo'}`;
         const t = this._cpuTemp();
         const thr = readInt(CPU_THROTTLE);
@@ -678,7 +679,7 @@ class Indicator extends PanelMenu.Button {
         const mode = MODES.find(m => m.id === p);
         const ac = onAc();
 
-        this._avatar.icon_name = mode?.icon ?? 'power-profile-performance-symbolic';
+        this._avatar.gicon = gi(mode?.icon ?? 'power-profile-performance-symbolic');
         this._avatar.style_class = `nitro-avatar nitro-${mode?.cls ?? 'turbo'}`;
         this._subtitle.text = this._powerLine(ac);
         const activeMode = loadModes().find(m => m.id === this._modesSection.active);

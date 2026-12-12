@@ -8,6 +8,7 @@ import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js'
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 import {loadCurve, gamemodeState, setGamemode} from './utils.js';
+import {gi} from './glassicons.js';
 
 const PROFILE_CHOICES = () => [
     ['', _('Keep')], ['low-power', _('Eco')], ['quiet', _('Quiet')], ['balanced', _('Balanced')], ['balanced-performance', _('Performance')],
@@ -16,7 +17,7 @@ const PROFILE_CHOICES = () => [
 // Linha clicável com ícone, título, uma segunda linha e um interruptor (o mesmo desenho do limite de carga)
 function toggleRow(icon, title, onClick) {
     const box = new St.BoxLayout({style_class: 'nitro-toggle-row', x_expand: true});
-    box.add_child(new St.Icon({icon_name: icon, icon_size: 16, style_class: 'nitro-toggle-icon', y_align: Clutter.ActorAlign.CENTER}));
+    box.add_child(new St.Icon({gicon: gi(icon), icon_size: 16, style_class: 'nitro-toggle-icon', y_align: Clutter.ActorAlign.CENTER}));
     const text = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true, y_align: Clutter.ActorAlign.CENTER});
     text.add_child(new St.Label({text: title, style_class: 'nitro-toggle-name'}));
     const note = new St.Label({style_class: 'nitro-modesum'});

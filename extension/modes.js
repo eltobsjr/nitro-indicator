@@ -6,6 +6,7 @@ import St from 'gi://St';
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {loadModes, summary} from './store.js';
+import {gi} from './glassicons.js';
 
 const ELLIPSIZE_END = 3;
 
@@ -35,7 +36,7 @@ export class ModesSection {
         const flip = () => settings.set_boolean('modes-expanded', !settings.get_boolean('modes-expanded'));
         this._toggle.connect('clicked', flip);
         const gear = new St.Button({style_class: 'nitro-gear', can_focus: true, y_align: Clutter.ActorAlign.CENTER,
-            accessible_name: _('Edit modes…'), child: new St.Icon({icon_name: 'emblem-system-symbolic', icon_size: 16})});
+            accessible_name: _('Edit modes…'), child: new St.Icon({gicon: gi('emblem-system-symbolic'), icon_size: 16})});
         gear.connect('clicked', () => this._onEdit());
         // a seta fica na ponta direita, alinhada com a do acordeão de periféricos
         this._chevron = new St.Icon({icon_size: 14, style_class: 'nitro-accordion-chevron'});
