@@ -1,6 +1,7 @@
 /* ---- painel ---- */
 .nitro-panel { spacing: 4px; }
-.nitro-panel-label { font-size: 0.9em; font-weight: 700; font-feature-settings: "tnum"; }
+.nitro-panel-label { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; font-feature-settings: "tnum"; color: {{text}}; }
+.nitro-panel-icon { icon-size: 18px; }
 .nitro-hot-text { color: {{red}}; }
 .nitro-panel-gpu { color: {{green}}; }
 .nitro-panel-gpu.nitro-hot-text { color: {{red}}; }
@@ -13,72 +14,59 @@
 #panel.dashtopanelMainPanel.vertical .nitro-panel-label { text-align: center; }
 
 /* cores por modo (ícone do painel, avatar, pílula, tile ativo) */
-.nitro-panel-icon.nitro-eco { color: {{green}}; }
-.nitro-panel-icon.nitro-quiet { color: {{teal}}; }
-.nitro-panel-icon.nitro-balanced { color: {{blue}}; }
-.nitro-panel-icon.nitro-perf { color: {{peach}}; }
-.nitro-panel-icon.nitro-turbo { color: {{red}}; }
+.nitro-panel-icon.nitro-eco, .nitro-panel-icon.nitro-quiet, .nitro-panel-icon.nitro-balanced, .nitro-panel-icon.nitro-perf, .nitro-panel-icon.nitro-turbo { color: {{text}}; }
 
 /* ---- menu ---- */
-.nitro-menu { width: 404px; padding: 6px 0; }  /* fixa: os acordeões não mudam a largura ao abrir */
-.nitro-item { padding: 0 14px 12px; }
+.nitro-menu { width: 380px; padding: 0; }  /* 414 px no total (mais largo que o padrão de 340 para caber "Performance", "Automático" e o nome da GPU): o quadro do popup soma 16 de padding e 1 de borda de cada lado */  /* fixa: os acordeões não mudam a largura ao abrir */
+.nitro-item { padding: 0 0 8px; }
 .nitro-item:hover, .nitro-item:focus { background-color: transparent; }
 
 /* cartão do topo */
-.nitro-head { spacing: 12px; padding: 10px 12px; margin-bottom: 8px; border-radius: 16px; background-color: rgba({{base.rgb}}, 0.72); border: 1px solid rgba({{text.rgb}}, 0.10); }
+.nitro-head { spacing: 12px; padding: 0 4px 4px; margin-bottom: 0; }
 .nitro-avatar {
-    width: 44px;
-    height: 44px;
+    width: 36px;
+    height: 36px;
     border-radius: 12px;
     background-color: rgba({{blue.rgb}}, 0.16);
     color: {{blue}};
+    icon-size: 18px;
 }
-.nitro-avatar.nitro-eco { background-color: rgba({{green.rgb}}, 0.16); color: {{green}}; }
-.nitro-avatar.nitro-quiet { background-color: rgba({{teal.rgb}}, 0.16); color: {{teal}}; }
-.nitro-avatar.nitro-perf { background-color: rgba({{peach.rgb}}, 0.18); color: {{peach}}; }
-.nitro-avatar.nitro-turbo { background-color: rgba({{red.rgb}}, 0.18); color: {{red}}; }
 
-.nitro-title { font-weight: 800; font-size: 1.1em; color: {{text}}; }
-.nitro-sub { font-size: 0.82em; color: {{subtext0}}; }
+.nitro-title { font-weight: 700; font-size: 15px; color: {{text}}; }
+.nitro-sub { font-size: 12px; color: {{subtext0}}; }
 
 .nitro-pill {
-    font-size: 0.74em;
-    font-weight: 800;
-    padding: 3px 10px;
-    border-radius: 100px;
-    background-color: rgba({{blue.rgb}}, 0.18);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background-color: rgba({{blue.rgb}}, 0.16);
     color: {{blue}};
 }
-.nitro-pill.nitro-eco { background-color: rgba({{green.rgb}}, 0.18); color: {{green}}; }
-.nitro-pill.nitro-quiet { background-color: rgba({{teal.rgb}}, 0.18); color: {{teal}}; }
-.nitro-pill.nitro-perf { background-color: rgba({{peach.rgb}}, 0.2); color: {{peach}}; }
-.nitro-pill.nitro-turbo { background-color: rgba({{red.rgb}}, 0.2); color: {{red}}; }
 
 /* seletor segmentado: o trilho é um fundo de seção, só o item marcado recebe a cor do token */
-.nitro-seg { spacing: 4px; padding: 4px; border-radius: 12px; background-color: rgba({{crust.rgb}}, 0.55); }
+.nitro-seg { spacing: 4px; padding: 4px; border-radius: 12px; background-color: {{surface0}}; }
 .nitro-seg-btn {
-    padding: 9px 2px 7px;
+    padding: 8px 0;
     border-radius: 8px;
     color: {{subtext0}};
-    border: 1px solid transparent;
+    border: 0;
     transition-duration: 140ms;
 }
-.nitro-seg-btn:hover { background-color: {{surface1}}; color: {{text}}; }
-.nitro-seg-btn:focus { border-color: {{accent}}; }
-.nitro-seg-stack { spacing: 5px; }
-.nitro-seg-inline { spacing: 8px; padding: 2px 0; }
-.nitro-seg-label { font-size: 0.76em; font-weight: 700; }
-.nitro-seg-inline .nitro-seg-label { font-size: 0.86em; }
+.nitro-seg-btn:hover { background-color: rgba({{blue.rgb}}, 0.16); color: {{text}}; }
+.nitro-seg-btn:focus { background-color: rgba({{blue.rgb}}, 0.16); }
+.nitro-seg-stack { spacing: 4px; }
+.nitro-seg-icon { icon-size: 16px; }
+.nitro-seg-btn:checked { background-color: rgba({{blue.rgb}}, 0.22); color: {{blue}}; }
+.nitro-seg-btn:checked .nitro-seg-label { font-weight: 700; }
+.nitro-seg-inline { spacing: 6px; padding: 2px 0; }
+.nitro-seg-label { font-size: 12px; font-weight: 400; }
+.nitro-seg-inline .nitro-seg-label { font-size: 12px; font-weight: 700; }
 
-.nitro-seg-btn.nitro-eco:checked { background-color: rgba({{green.rgb}}, 0.2); border-color: rgba({{green.rgb}}, 0.55); color: {{green}}; }
-.nitro-seg-btn.nitro-quiet:checked { background-color: rgba({{teal.rgb}}, 0.2); border-color: rgba({{teal.rgb}}, 0.55); color: {{teal}}; }
-.nitro-seg-btn.nitro-balanced:checked { background-color: rgba({{blue.rgb}}, 0.2); border-color: rgba({{blue.rgb}}, 0.55); color: {{blue}}; }
-.nitro-seg-btn.nitro-perf:checked { background-color: rgba({{peach.rgb}}, 0.22); border-color: rgba({{peach.rgb}}, 0.6); color: {{peach}}; }
-.nitro-seg-btn.nitro-turbo:checked { background-color: rgba({{red.rgb}}, 0.2); border-color: rgba({{red.rgb}}, 0.55); color: {{red}}; }
 
 .nitro-error-item { padding-bottom: 6px; }
 .nitro-error {
-    font-size: 0.8em;
+    font-size: 12px;
     color: {{red}};
     padding: 6px 10px;
     border-radius: 12px;
@@ -87,30 +75,30 @@
 
 /* seções */
 .nitro-section {
-    spacing: 7px;
-    padding: 10px 12px 12px;
+    spacing: 8px;
+    padding: 12px;
     border-radius: 16px;
-    background-color: rgba({{base.rgb}}, 0.72);
+    background-color: rgba({{surface0.rgb}}, 0.5);
     border: 1px solid rgba({{text.rgb}}, 0.10);
 }
-.nitro-section-title { font-weight: 800; font-size: 0.72em; letter-spacing: 1px; color: {{overlay1}}; padding-bottom: 6px; }
-.nitro-note { font-size: 0.82em; color: {{overlay1}}; }
+.nitro-section-title { font-weight: 700; font-size: 11px; letter-spacing: 0.66px; color: {{subtext0}}; padding-bottom: 0; }
+.nitro-note { font-size: 12px; color: {{subtext0}}; }
 
 /* sensores: peças em grade 2×2 */
-.nitro-tiles { spacing: 6px; }
-.nitro-tile { padding: 9px 12px 11px; border-radius: 16px; background-color: rgba({{base.rgb}}, 0.72); border: 1px solid rgba({{text.rgb}}, 0.10); }
-.nitro-tile-name { font-size: 0.7em; font-weight: 800; letter-spacing: 1px; color: {{overlay1}}; }
+.nitro-tiles { spacing: 8px; }
+.nitro-tile { padding: 12px; spacing: 8px; border-radius: 16px; background-color: rgba({{surface0.rgb}}, 0.5); border: 1px solid rgba({{text.rgb}}, 0.10); }
+.nitro-tile-name { font-size: 11px; font-weight: 700; letter-spacing: 0.66px; color: {{subtext0}}; }
 .nitro-tile-line { spacing: 3px; }
-.nitro-tile-value { font-size: 1.5em; font-weight: 800; font-feature-settings: "tnum"; color: {{text}}; }
-.nitro-tile-unit { font-size: 0.82em; font-weight: 700; color: {{subtext0}}; padding-bottom: 3px; }
+.nitro-tile-value { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; font-feature-settings: "tnum"; color: {{text}}; }
+.nitro-tile-unit { font-size: 12px; font-weight: 400; color: {{subtext0}}; padding-bottom: 3px; }
 
 .nitro-track {
-    height: 6px;
-    margin-top: 7px;
-    border-radius: 100px;
-    background-color: rgba({{overlay1.rgb}}, 0.22);
+    height: 4px;
+    margin-top: 0;
+    border-radius: 999px;
+    background-color: {{surface1}};
 }
-.nitro-fill { border-radius: 100px; transition-duration: 400ms; }
+.nitro-fill { height: 4px; border-radius: 999px; transition-duration: 400ms; }
 .nitro-ok { background-color: {{green}}; }
 .nitro-warn { background-color: {{yellow}}; }
 .nitro-hot { background-color: {{red}}; }
@@ -119,108 +107,114 @@
 
 /* GPU */
 .nitro-gpu-head { spacing: 8px; }
-.nitro-gpu-name { font-weight: 700; font-size: 0.86em; color: {{text}}; }
+.nitro-gpu-name { font-weight: 700; font-size: 13px; color: {{text}}; }
 .nitro-gpu-state {
-    font-size: 0.72em;
-    font-weight: 800;
-    padding: 2px 9px;
-    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
 }
-.nitro-gpu-state.nitro-on { background-color: rgba({{green.rgb}}, 0.18); color: {{green}}; }
-.nitro-gpu-state.nitro-off { background-color: rgba({{overlay1.rgb}}, 0.18); color: {{overlay1}}; }
-.nitro-gpu-idle { font-size: 0.82em; color: {{overlay1}}; }
+.nitro-gpu-state.nitro-on { background-color: rgba({{green.rgb}}, 0.16); color: {{green}}; }
+.nitro-gpu-state.nitro-off { background-color: rgba({{subtext0.rgb}}, 0.16); color: {{subtext0}}; }
+.nitro-gpu-idle { font-size: 12px; color: {{subtext0}}; }
 
 .nitro-chips { spacing: 6px; }
 .nitro-chip {
-    font-size: 0.76em;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
     font-weight: 700;
     font-feature-settings: "tnum";
-    padding: 4px 8px;
-    border-radius: 8px;
-    background-color: rgba({{mauve.rgb}}, 0.14);
-    color: {{mauve}};
+    padding: 3px 8px;
+    border-radius: 999px;
+    background-color: {{surface0}};
+    color: {{text}};
 }
-.nitro-chip-hot { background-color: rgba({{red.rgb}}, 0.18); color: {{red}}; }
+.nitro-chip-hot { background-color: rgba({{red.rgb}}, 0.16); color: {{red}}; }
 
 /* modos */
 /* modos em acordeão: linhas de uma altura */
 .nitro-modelist { spacing: 2px; padding-top: 4px; }
 .nitro-modeline {
-    padding: 7px 10px;
-    border-radius: 10px;
-    background-color: rgba({{crust.rgb}}, 0.55);
+    padding: 4px 0;
+    border-radius: 12px;
+    background-color: transparent;
     color: {{subtext0}};
     border: 1px solid transparent;
     transition-duration: 140ms;
 }
-.nitro-modeline:hover { background-color: {{surface1}}; color: {{text}}; }
-.nitro-modeline:focus { border-color: {{accent}}; }
-.nitro-modeline:checked { background-color: rgba({{peach.rgb}}, 0.2); border-color: rgba({{peach.rgb}}, 0.55); color: {{peach}}; }
+.nitro-modeline:hover { background-color: rgba({{blue.rgb}}, 0.16); color: {{text}}; }
+.nitro-modeline:focus { border-color: {{blue}}; }
+.nitro-modeline:checked { background-color: rgba({{blue.rgb}}, 0.16); border-color: transparent; color: {{blue}}; }
 .nitro-modeline-inner { spacing: 9px; }
-.nitro-radio { width: 12px; height: 12px; border-radius: 100px; border: 2px solid {{overlay1}}; }
-.nitro-radio-dot { width: 6px; height: 6px; border-radius: 100px; background-color: {{peach}}; }
-.nitro-modeline:checked .nitro-radio { border-color: {{peach}}; }
-.nitro-modename { font-weight: 800; font-size: 0.9em; }
-.nitro-modesum { font-size: 0.74em; color: {{overlay1}}; }
+.nitro-radio { width: 12px; height: 12px; border-radius: 999px; border: 2px solid {{surface2}}; }
+.nitro-radio-dot { width: 6px; height: 6px; border-radius: 999px; background-color: {{blue}}; }
+.nitro-modeline:checked .nitro-radio { border-color: {{blue}}; }
+.nitro-modename { font-weight: 700; font-size: 13px; }
+.nitro-modesum { font-size: 12px; color: {{subtext0}}; }
 .nitro-modeline:checked .nitro-modesum { color: {{subtext0}}; }
 
 /* o modo ligado, na barra do acordeão */
-.nitro-mode-pill { font-size: 0.8em; color: {{overlay1}}; padding: 2px 0; max-width: 170px; }
+.nitro-mode-pill { font-size: 12px; color: {{subtext0}}; padding: 2px 0; max-width: 170px; }
 .nitro-mode-pill-on {
-    font-weight: 800;
-    padding: 2px 10px;
-    border-radius: 100px;
-    background-color: rgba({{peach.rgb}}, 0.2);
-    color: {{peach}};
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background-color: rgba({{blue.rgb}}, 0.16);
+    color: {{blue}};
 }
 .nitro-mode-pill-busy { font-style: italic; color: {{subtext0}}; }
 .nitro-gear {
     width: 28px;
     height: 28px;
+    icon-size: 16px;
     border-radius: 8px;
     color: {{subtext0}};
 }
-.nitro-gear:hover { background-color: {{surface1}}; color: {{text}}; }
-.nitro-gear:checked { background-color: rgba({{blue.rgb}}, 0.2); color: {{blue}}; }
+.nitro-gear:hover { background-color: rgba({{blue.rgb}}, 0.16); color: {{text}}; }
+.nitro-gear:checked { background-color: rgba({{blue.rgb}}, 0.22); color: {{blue}}; }
 
 .nitro-addmode {
-    padding: 7px 10px;
+    height: 36px;
+    padding: 0 12px;
     border-radius: 12px;
-    background-color: rgba({{surface0.rgb}}, 0.9);
-    border: 1px solid rgba({{text.rgb}}, 0.10);
+    background-color: {{surface0}};
+    border: 0;
     color: {{text}};
-    font-size: 0.82em;
+    font-size: 13px;
     font-weight: 700;
     text-align: center;
 }
-.nitro-addmode:hover { background-color: rgba({{surface0.rgb}}, 0.7); color: {{text}}; }
-.nitro-addmode:focus { border-color: {{accent}}; }
+.nitro-addmode:hover { background-color: rgba({{blue.rgb}}, 0.16); color: {{text}}; }
+.nitro-addmode:focus { border-color: {{blue}}; }
 
 /* limite de carga: linha clicável com interruptor */
 .nitro-toggle {
-    padding: 9px 12px;
+    padding: 12px;
     border-radius: 16px;
-    background-color: rgba({{base.rgb}}, 0.72);
+    background-color: rgba({{surface0.rgb}}, 0.5);
     border: 1px solid rgba({{text.rgb}}, 0.10);
     transition-duration: 140ms;
 }
-.nitro-toggle:hover { background-color: {{surface1}}; }
-.nitro-toggle:focus { border-color: {{accent}}; }
-.nitro-toggle-row { spacing: 10px; }
-.nitro-toggle-icon { color: {{green}}; }
-.nitro-toggle-name { font-weight: 700; font-size: 0.9em; color: {{text}}; }
+.nitro-toggle:hover { background-color: rgba({{surface0.rgb}}, 0.5); }
+.nitro-toggle:focus { border-color: {{blue}}; }
+.nitro-toggle-row { spacing: 8px; }
+.nitro-toggle-icon { color: {{subtext0}}; icon-size: 16px; }
+.nitro-toggle-name { font-weight: 700; font-size: 13px; color: {{text}}; }
 .nitro-hint { padding-top: 6px; color: {{yellow}}; }
 
 /* histórico de temperatura */
-.nitro-history { spacing: 4px; margin-top: 6px; padding: 8px 12px 10px; border-radius: 16px; background-color: rgba({{base.rgb}}, 0.72); border: 1px solid rgba({{text.rgb}}, 0.10); }
-.nitro-history-legend { spacing: 10px; }
-.nitro-legend-cpu { font-size: 0.76em; font-weight: 700; color: {{peach}}; }
-.nitro-legend-gpu { font-size: 0.76em; font-weight: 700; color: {{green}}; }
+.nitro-history { spacing: 8px; margin-top: 0; padding: 12px; border-radius: 16px; background-color: rgba({{surface0.rgb}}, 0.5); border: 1px solid rgba({{text.rgb}}, 0.10); }
+.nitro-history-legend { spacing: 12px; }
+.nitro-legend-item { spacing: 4px; }
+.nitro-legend-text { font-size: 12px; font-weight: 400; color: {{subtext0}}; }
+.nitro-legend-swatch { width: 8px; height: 8px; border-radius: 999px; }
+.nitro-legend-cpu { background-color: {{blue}}; }
+.nitro-legend-gpu { background-color: {{green}}; }
 .nitro-chart {
     height: 56px;
-    -nitro-cpu: {{peach}};
+    -nitro-cpu: {{blue}};
     -nitro-gpu: {{green}};
-    -nitro-grid: rgba({{overlay1.rgb}}, 0);
+    -nitro-grid: rgba({{subtext0.rgb}}, 0);
 }
 
 /* rolagem do corpo do menu (o cartão do topo fica fixo) */
@@ -229,35 +223,36 @@
 /* periféricos: acordeão (fechado = só os ícones lado a lado) */
 .nitro-accordion { spacing: 6px; }
 .nitro-accordion-button {
-    padding: 8px 10px 8px 12px;
+    padding: 12px;
     border-radius: 16px;
-    background-color: rgba({{base.rgb}}, 0.72);
+    background-color: rgba({{surface0.rgb}}, 0.5);
     border: 1px solid rgba({{text.rgb}}, 0.10);
     transition-duration: 140ms;
 }
-.nitro-accordion-button:hover { background-color: {{surface1}}; }
-.nitro-accordion-button:focus { border-color: {{accent}}; }
+.nitro-accordion-button:hover { background-color: rgba({{surface0.rgb}}, 0.5); }
+.nitro-accordion-button:focus { border-color: {{blue}}; }
 /* aberto: o mesmo vidro do fechado, como o acordeão de Modos */
-.nitro-accordion-button:checked { background-color: rgba({{base.rgb}}, 0.72); }
+.nitro-accordion-button:checked { background-color: rgba({{surface0.rgb}}, 0.5); }
 /* barra com dois botões (abrir/fechar e engrenagem): o fundo fica na barra */
 .nitro-accordion-bar {
     spacing: 2px;
     padding: 0 4px 0 0;
     border-radius: 16px;
-    background-color: rgba({{base.rgb}}, 0.72);
+    background-color: rgba({{surface0.rgb}}, 0.5);
     border: 1px solid rgba({{text.rgb}}, 0.10);
 }
-.nitro-accordion-hit { padding: 8px 6px 8px 12px; border-radius: 12px; border: 1px solid transparent; }
-.nitro-accordion-hit:hover { background-color: {{surface1}}; }
-.nitro-accordion-hit:focus { border-color: {{accent}}; }
+.nitro-accordion-hit { padding: 12px 6px 12px 12px; border-radius: 12px; border: 1px solid transparent; }
+.nitro-accordion-hit:hover { background-color: rgba({{blue.rgb}}, 0.16); }
+.nitro-accordion-hit:focus { border-color: {{blue}}; }
 .nitro-accordion-chevron-btn { padding: 8px 6px; border-radius: 8px; }
-.nitro-accordion-chevron-btn:hover { background-color: {{surface1}}; }
-.nitro-accordion-head { spacing: 10px; }
-.nitro-accordion-title { font-weight: 800; font-size: 0.92em; color: {{text}}; }
-.nitro-accordion-chevron { color: {{subtext0}}; }
+.nitro-accordion-chevron-btn:hover { background-color: rgba({{blue.rgb}}, 0.16); }
+.nitro-accordion-head { spacing: 8px; }
+.nitro-accordion-title { font-weight: 700; font-size: 11px; color: {{subtext0}}; }
+.nitro-accordion-chevron { color: {{subtext0}}; icon-size: 16px; }
 .nitro-accordion-body { spacing: 0; }
 .nitro-periph-strip { spacing: 6px; }
 .nitro-periph-chip {
+    icon-size: 16px;
     padding: 5px;
     border-radius: 8px;
     background-color: {{surface1}};
@@ -268,61 +263,61 @@
 .nitro-periph-chip:active { background-color: {{green}}; color: {{crust}}; box-shadow: 0 0 8px rgba({{green.rgb}}, 0.7); }
 
 .nitro-periph-list { spacing: 2px; padding-bottom: 6px; }
-.nitro-periph-row { spacing: 8px; padding: 5px 10px; border-radius: 10px; background-color: rgba({{crust.rgb}}, 0.55); }
-.nitro-periph-icon { color: {{subtext0}}; }
-.nitro-periph-name { font-size: 0.86em; color: {{text}}; }
-.nitro-periph-dot { width: 8px; height: 8px; border-radius: 100px; background-color: {{surface2}}; transition-duration: 120ms; }
+.nitro-periph-row { spacing: 8px; padding: 0 12px; min-height: 40px; border-radius: 12px; background-color: transparent; }
+.nitro-periph-icon { color: {{subtext0}}; icon-size: 16px; }
+.nitro-periph-name { font-size: 13px; color: {{text}}; }
+.nitro-periph-dot { width: 8px; height: 8px; border-radius: 999px; background-color: {{subtext0}}; transition-duration: 120ms; }
 .nitro-periph-dot:active { background-color: {{green}}; box-shadow: 0 0 6px rgba({{green.rgb}}, 0.8); }
 .nitro-periph-last {
-    font-size: 0.8em;
+    font-size: 12px;
     font-weight: 700;
-    color: {{peach}};
+    color: {{yellow}};
     padding: 2px 4px 8px;
 }
 
 /* testador */
 .nitro-tester { min-width: 640px; }
 .nitro-tester .modal-dialog-content-box { spacing: 10px; padding: 18px 20px 12px; }
-.nitro-tester-title { font-weight: 800; font-size: 1.25em; color: {{text}}; }
-.nitro-tester-sub { font-size: 0.86em; color: {{subtext0}}; }
+.nitro-tester-title { font-weight: 800; font-size: 15px; color: {{text}}; }
+.nitro-tester-sub { font-size: 12px; color: {{subtext0}}; }
 .nitro-tester-row { spacing: 10px; }
-.nitro-tester-card { spacing: 6px; padding: 12px 14px; border-radius: 14px; background-color: rgba({{surface0.rgb}}, 0.55); }
+.nitro-tester-card { spacing: 6px; padding: 12px 14px; border-radius: 12px; background-color: rgba({{surface0.rgb}}, 0.55); }
 .nitro-tester-bat { spacing: 2px; }
 .nitro-tester-head { spacing: 10px; }
 .nitro-tester-head .nitro-note { max-width: 150px; }
 .nitro-tester-log {
     font-family: monospace;
-    font-size: 0.9em;
+    font-size: 13px;
     font-weight: 700;
-    color: {{peach}};
+    color: {{blue}};
     padding: 8px 12px;
-    border-radius: 10px;
-    background-color: rgba({{peach.rgb}}, 0.12);
+    border-radius: 12px;
+    background-color: rgba({{blue.rgb}}, 0.12);
 }
 
 /* mouse desenhado */
 .nitro-mouse-wrap { spacing: 4px; padding: 0 16px; }
-.nitro-scroll { font-size: 0.8em; color: {{surface2}}; }
+.nitro-scroll { font-size: 12px; color: {{surface2}}; }
 .nitro-scroll:active { color: {{green}}; }
 .nitro-mouse { spacing: 4px; }
 .nitro-mouse-side { spacing: 4px; padding-top: 30px; }
-.nitro-mouse-sidebtn { width: 7px; height: 20px; border-radius: 4px; background-color: {{surface1}}; }
-.nitro-mouse-shell { width: 92px; border-radius: 46px 46px 40px 40px; background-color: {{surface1}}; }
+.nitro-mouse-sidebtn { width: 7px; height: 20px; border-radius: 8px; background-color: {{surface1}}; }
+.nitro-mouse-shell { width: 92px; border-radius: 999px 999px 24px 24px; background-color: {{surface1}}; }
 .nitro-mouse-top { spacing: 2px; }
 .nitro-mouse-btn { width: 40px; height: 62px; background-color: {{surface2}}; }
-.nitro-mouse-left { border-radius: 46px 4px 4px 4px; }
-.nitro-mouse-right { border-radius: 4px 46px 4px 4px; }
-.nitro-mouse-wheel { width: 8px; height: 24px; margin-top: 12px; border-radius: 4px; background-color: {{overlay1}}; }
+.nitro-mouse-left { border-radius: 999px 8px 8px 8px; }
+.nitro-mouse-right { border-radius: 8px 999px 8px 8px; }
+.nitro-mouse-wheel { width: 8px; height: 24px; margin-top: 12px; border-radius: 8px; background-color: {{subtext0}}; }
 .nitro-mouse-palm { height: 66px; }
 .nitro-mouse-btn:active, .nitro-mouse-wheel:active, .nitro-mouse-sidebtn:active { background-color: {{green}}; }
 
 /* controle desenhado */
 .nitro-pad { width: 350px; height: 190px; }
-.nitro-pad-trigger { width: 40px; height: 30px; border-radius: 8px 8px 4px 4px; background-color: {{surface1}}; }
-.nitro-pad-trigger-fill { border-radius: 4px; background-color: {{green}}; }
-.nitro-pad-trigger-label { font-size: 0.7em; font-weight: 800; color: {{text}}; }
+.nitro-pad-trigger { width: 40px; height: 30px; border-radius: 8px 8px 8px 8px; background-color: {{surface1}}; }
+.nitro-pad-trigger-fill { border-radius: 8px; background-color: {{green}}; }
+.nitro-pad-trigger-label { font-size: 11px; font-weight: 800; color: {{text}}; }
 .nitro-pad-btn {
-    font-size: 0.78em;
+    font-size: 12px;
     font-weight: 800;
     text-align: center;
     color: {{subtext0}};
@@ -331,24 +326,24 @@
 }
 .nitro-pad-btn:active { background-color: {{green}}; color: {{crust}}; }
 .nitro-pad-bumper { width: 64px; padding: 4px 0; border-radius: 8px; }
-.nitro-pad-dir { width: 24px; padding: 3px 0; border-radius: 6px; }
-.nitro-pad-face { width: 26px; padding: 4px 0; border-radius: 100px; }
+.nitro-pad-dir { width: 24px; padding: 3px 0; border-radius: 8px; }
+.nitro-pad-face { width: 26px; padding: 4px 0; border-radius: 999px; }
 .nitro-pad-a { color: {{green}}; }
 .nitro-pad-b { color: {{red}}; }
 .nitro-pad-x { color: {{blue}}; }
 .nitro-pad-y { color: {{yellow}}; }
-.nitro-pad-small { width: 26px; padding: 2px 0; border-radius: 8px; font-size: 0.7em; }
-.nitro-pad-home { width: 26px; padding: 6px 0; border-radius: 100px; }
-.nitro-pad-stick { width: 62px; height: 62px; border-radius: 100px; background-color: {{surface1}}; border: 2px solid {{surface2}}; }
+.nitro-pad-small { width: 26px; padding: 2px 0; border-radius: 8px; font-size: 11px; }
+.nitro-pad-home { width: 26px; padding: 6px 0; border-radius: 999px; }
+.nitro-pad-stick { width: 62px; height: 62px; border-radius: 999px; background-color: {{surface1}}; border: 2px solid {{surface2}}; }
 .nitro-pad-stick:active { border-color: {{green}}; }
-.nitro-pad-stick-dot { width: 20px; height: 20px; border-radius: 100px; background-color: {{overlay1}}; }
+.nitro-pad-stick-dot { width: 20px; height: 20px; border-radius: 999px; background-color: {{subtext0}}; }
 .nitro-pad-stick:active .nitro-pad-stick-dot { background-color: {{green}}; }
 .nitro-pad-chips { spacing: 4px; }
 .nitro-pad-chip {
-    font-size: 0.7em;
+    font-size: 11px;
     font-weight: 700;
     padding: 2px 6px;
-    border-radius: 6px;
+    border-radius: 8px;
     background-color: {{surface1}};
     color: {{subtext0}};
 }
@@ -359,11 +354,11 @@
 .nitro-kb-row { spacing: 4px; }
 .nitro-key {
     height: 26px;
-    font-size: 0.72em;
+    font-size: 11px;
     font-weight: 700;
     text-align: center;
     padding-top: 5px;
-    border-radius: 6px;
+    border-radius: 8px;
     background-color: {{surface1}};
     color: {{subtext0}};
     transition-duration: 80ms;
@@ -374,10 +369,10 @@
 
 /* selo de limitação no canto do bloco de sensor */
 .nitro-flag {
-    font-size: 0.62em;
+    font-size: 10px;
     font-weight: 800;
     padding: 1px 7px;
-    border-radius: 100px;
+    border-radius: 999px;
     background-color: rgba({{yellow.rgb}}, 0.18);
     color: {{yellow}};
 }
@@ -386,82 +381,82 @@
 /* apps usando a GPU */
 .nitro-gpuapps-pill {
     padding: 2px 9px;
-    border-radius: 100px;
+    border-radius: 999px;
     background-color: {{surface1}};
     color: {{text}};
 }
 .nitro-gpuapps-pill:hover { background-color: {{surface2}}; }
-.nitro-gpuapps-pill:focus { box-shadow: inset 0 0 0 2px {{accent}}; }
-.nitro-gpuapps-pill:checked { background-color: rgba({{mauve.rgb}}, 0.22); color: {{mauve}}; }
-.nitro-gpuapps-pill-label { font-size: 0.72em; font-weight: 800; }
-.nitro-gpuapps { spacing: 3px; padding-top: 8px; border-top: 1px solid rgba({{overlay1.rgb}}, 0.18); }
-.nitro-gpuapps-row { spacing: 8px; padding: 5px 6px 5px 8px; border-radius: 9px; background-color: rgba({{crust.rgb}}, 0.45); }
+.nitro-gpuapps-pill:focus { box-shadow: inset 0 0 0 2px {{blue}}; }
+.nitro-gpuapps-pill:checked { background-color: rgba({{blue.rgb}}, 0.22); color: {{blue}}; }
+.nitro-gpuapps-pill-label { font-size: 11px; font-weight: 800; }
+.nitro-gpuapps { spacing: 3px; padding-top: 8px; border-top: 1px solid rgba({{subtext0.rgb}}, 0.18); }
+.nitro-gpuapps-row { spacing: 8px; padding: 5px 6px 5px 8px; border-radius: 12px; background-color: rgba({{crust.rgb}}, 0.45); }
 .nitro-gpuapps-icon { color: {{subtext0}}; }
-.nitro-gpuapps-name { font-size: 0.84em; font-weight: 700; color: {{text}}; }
-.nitro-gpuapps-sub { font-size: 0.72em; color: {{overlay1}}; }
+.nitro-gpuapps-name { font-size: 12px; font-weight: 700; color: {{text}}; }
+.nitro-gpuapps-sub { font-size: 11px; color: {{subtext0}}; }
 .nitro-gpuapps-stuck { color: {{red}}; }
-.nitro-gpuapps-mem { font-size: 0.72em; color: {{subtext0}}; font-feature-settings: "tnum"; }
-.nitro-gpuapps-lock { font-size: 0.68em; font-weight: 800; color: {{overlay1}}; padding: 0 6px; }
+.nitro-gpuapps-mem { font-size: 11px; color: {{subtext0}}; font-feature-settings: "tnum"; }
+.nitro-gpuapps-lock { font-size: 11px; font-weight: 800; color: {{subtext0}}; padding: 0 6px; }
 .nitro-gpuapps-btn {
-    font-size: 0.72em;
+    font-size: 11px;
     font-weight: 700;
     padding: 5px 9px;
-    border-radius: 7px;
+    border-radius: 8px;
     background-color: {{surface1}};
     color: {{text}};
 }
 .nitro-gpuapps-btn:hover { background-color: {{surface2}}; }
-.nitro-gpuapps-btn:focus { box-shadow: inset 0 0 0 2px {{accent}}; }
+.nitro-gpuapps-btn:focus { box-shadow: inset 0 0 0 2px {{blue}}; }
 .nitro-gpuapps-force { background-color: rgba({{red.rgb}}, 0.2); color: {{red}}; }
 .nitro-gpuapps-force:hover { background-color: {{red}}; color: {{crust}}; }
-.nitro-gpuapps-all { font-size: 0.74em; font-weight: 700; color: {{subtext0}}; padding: 4px 6px; border-radius: 7px; }
+.nitro-gpuapps-all { font-size: 11px; font-weight: 700; color: {{subtext0}}; padding: 4px 6px; border-radius: 8px; }
 .nitro-gpuapps-all:hover { background-color: {{surface1}}; color: {{text}}; }
 
 /* corpo do menu e acordeão "Mais" (layout das preferências) */
 .nitro-body { spacing: 0; }
 .nitro-more { spacing: 0; }
 .nitro-more-count {
-    font-size: 0.72em;
+    font-size: 11px;
     font-weight: 800;
     padding: 1px 8px;
-    border-radius: 100px;
+    border-radius: 999px;
     background-color: {{surface1}};
     color: {{subtext0}};
 }
 
 /* variantes do laboratório */
-.nitro-seg-compact .nitro-seg-btn { padding: 6px 2px; }
+.nitro-seg-compact .nitro-seg-btn { padding: 6px 0; }
 .nitro-chart-short { height: 30px; }
 .nitro-sensor-line { spacing: 6px; padding: 8px 10px; border-radius: 12px; background-color: rgba({{surface0.rgb}}, 0.45); }
-.nitro-sensor-cell { font-size: 0.9em; font-weight: 800; font-feature-settings: "tnum"; color: {{text}}; }
+.nitro-sensor-cell { font-size: 13px; font-weight: 800; font-feature-settings: "tnum"; color: {{text}}; }
 .nitro-sensor-warn { color: {{yellow}}; }
 
 /* peças de configuração */
 .nitro-piece-card { spacing: 6px; padding: 9px 12px; border-radius: 12px; background-color: rgba({{surface0.rgb}}, 0.45); }
-.nitro-piece-title { font-weight: 700; font-size: 0.86em; color: {{lavender}}; }
+.nitro-piece-title { font-weight: 700; font-size: 12px; color: {{text}}; }
 .nitro-piece-line { spacing: 8px; }
-.nitro-curve-mini { height: 46px; -nitro-line: {{peach}}; }
+.nitro-curve-mini { height: 46px; -nitro-line: {{blue}}; }
 .nitro-status-line { spacing: 6px; }
-.nitro-status-chip { font-size: 0.74em; font-weight: 700; padding: 3px 8px; border-radius: 8px; background-color: rgba({{green.rgb}}, 0.16); color: {{green}}; }
+.nitro-status-chip { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px; background-color: rgba({{green.rgb}}, 0.16); color: {{green}}; }
 .nitro-status-warn { background-color: rgba({{yellow.rgb}}, 0.16); color: {{yellow}}; }
 .nitro-chipbtn {
     padding: 3px 9px;
     border-radius: 8px;
     background-color: {{surface1}};
     color: {{text}};
-    font-size: 0.78em;
+    font-size: 12px;
     font-weight: 700;
 }
 .nitro-chipbtn:hover { background-color: {{surface2}}; }
-.nitro-chipbtn:focus { box-shadow: inset 0 0 0 2px {{accent}}; }
+.nitro-chipbtn:focus { box-shadow: inset 0 0 0 2px {{blue}}; }
 
 /* itens extras da barra */
-.nitro-panel-mode { color: {{peach}}; }
-.nitro-panel-fan { color: {{blue}}; }
-.nitro-panel-power { color: {{yellow}}; }
+.nitro-panel-mode { color: {{text}}; }
+.nitro-panel-fan { color: {{text}}; }
+.nitro-panel-power { color: {{text}}; }
 
 /* ---- grade do menu (laboratório) ---- */
-.nitro-grid { padding: 0 14px 12px; }
+.nitro-grid { padding: 0; }  /* padrão Eltob: os cartões usam a largura toda do popup (306 por dentro) */
 .nitro-item.nitro-in-grid { padding: 0; }
 
 /* ladrilho */
@@ -475,7 +470,7 @@
 }
 .nitro-t-button { padding: 0; }
 .nitro-t-button:hover { background-color: {{surface1}}; }
-.nitro-t-button:focus { border-color: {{accent}}; }
+.nitro-t-button:focus { border-color: {{blue}}; }
 .nitro-t-in { padding: 10px 11px; spacing: 3px; }
 .nitro-t-row { spacing: 10px; }
 .nitro-t-col { spacing: 3px; }
@@ -483,65 +478,65 @@
 .nitro-t-head { spacing: 6px; }
 .nitro-t-line { spacing: 8px; }
 .nitro-t-chips { spacing: 4px; }
-.nitro-t-label { font-size: 0.74em; font-weight: 700; color: {{subtext0}}; }
-.nitro-t-big { font-size: 1.7em; font-weight: 800; font-feature-settings: "tnum"; color: {{text}}; }
-.nitro-t-mid { font-size: 1.25em; font-weight: 800; font-feature-settings: "tnum"; color: {{text}}; }
-.nitro-t-sub { font-size: 0.72em; color: {{overlay1}}; }
-.nitro-t-name { font-size: 0.8em; font-weight: 700; color: {{text}}; }
-.nitro-t-value { font-size: 0.86em; font-weight: 800; }
+.nitro-t-label { font-size: 11px; font-weight: 700; color: {{subtext0}}; }
+.nitro-t-big { font-size: 22px; font-weight: 800; font-feature-settings: "tnum"; color: {{text}}; }
+.nitro-t-mid { font-size: 15px; font-weight: 800; font-feature-settings: "tnum"; color: {{text}}; }
+.nitro-t-sub { font-size: 11px; color: {{subtext0}}; }
+.nitro-t-name { font-size: 12px; font-weight: 700; color: {{text}}; }
+.nitro-t-value { font-size: 12px; font-weight: 800; }
 .nitro-t-icon { color: {{subtext0}}; }
-.nitro-t-eco { color: {{green}}; }
-.nitro-t-quiet { color: {{teal}}; }
+.nitro-t-eco { color: {{blue}}; }
+.nitro-t-quiet { color: {{blue}}; }
 .nitro-t-balanced { color: {{blue}}; }
-.nitro-t-perf { color: {{peach}}; }
-.nitro-t-turbo { color: {{red}}; }
-.nitro-t-bar { height: 5px; border-radius: 100px; background-color: rgba({{overlay1.rgb}}, 0.22); }
-.nitro-t-fill { border-radius: 100px; }
+.nitro-t-perf { color: {{blue}}; }
+.nitro-t-turbo { color: {{blue}}; }
+.nitro-t-bar { height: 5px; border-radius: 999px; background-color: rgba({{subtext0.rgb}}, 0.22); }
+.nitro-t-fill { border-radius: 999px; }
 
 /* gráficos dos ladrilhos */
 .nitro-t-chart { min-height: 20px; }
-.nitro-t-chart-cpu { -nitro-a: {{peach}}; -nitro-b: {{green}}; }
-.nitro-t-chart-gpu { -nitro-a: {{green}}; -nitro-b: {{peach}}; }
-.nitro-t-chart-hist { -nitro-a: {{peach}}; -nitro-b: {{green}}; }
-.nitro-t-chart-curve { -nitro-a: {{peach}}; -nitro-b: {{peach}}; }
+.nitro-t-chart-cpu { -nitro-a: {{blue}}; -nitro-b: {{green}}; }
+.nitro-t-chart-gpu { -nitro-a: {{green}}; -nitro-b: {{blue}}; }
+.nitro-t-chart-hist { -nitro-a: {{blue}}; -nitro-b: {{green}}; }
+.nitro-t-chart-curve { -nitro-a: {{blue}}; -nitro-b: {{blue}}; }
 
 /* ladrilho de interruptor */
-.nitro-t-toggle-ic { width: 30px; height: 30px; border-radius: 10px; background-color: rgba({{crust.rgb}}, 0.45); }
+.nitro-t-toggle-ic { width: 30px; height: 30px; border-radius: 12px; background-color: rgba({{crust.rgb}}, 0.45); }
 .nitro-t-toggle-icon { color: {{subtext0}}; }
-.nitro-t-state { font-size: 0.72em; font-weight: 700; color: {{overlay1}}; }
+.nitro-t-state { font-size: 11px; font-weight: 700; color: {{subtext0}}; }
 .nitro-t-button:checked { background-color: rgba({{blue.rgb}}, 0.2); }
 .nitro-t-button:checked .nitro-t-toggle-ic { background-color: {{blue}}; }
 .nitro-t-button:checked .nitro-t-toggle-icon { color: {{crust}}; }
 .nitro-t-button:checked .nitro-t-state { color: {{blue}}; }
 
 /* botões dentro de ladrilhos (perfil 2x2, ventoinhas 2x1) */
-.nitro-t-seg { border-radius: 11px; background-color: rgba({{crust.rgb}}, 0.4); padding: 3px; }
+.nitro-t-seg { border-radius: 12px; background-color: rgba({{crust.rgb}}, 0.4); padding: 3px; }
 .nitro-t-segbtn { border-radius: 8px; padding: 4px 2px; color: {{subtext0}}; border: 1px solid transparent; }
 .nitro-t-segbtn:hover { background-color: {{surface1}}; color: {{text}}; }
-.nitro-t-segbtn:focus { border-color: {{accent}}; }
-.nitro-t-segbtn:checked { background-color: rgba({{peach.rgb}}, 0.22); border-color: rgba({{peach.rgb}}, 0.55); color: {{peach}}; }
+.nitro-t-segbtn:focus { border-color: {{blue}}; }
+.nitro-t-segbtn:checked { background-color: rgba({{blue.rgb}}, 0.22); border-color: rgba({{blue.rgb}}, 0.55); color: {{blue}}; }
 .nitro-t-segin { spacing: 2px; }
-.nitro-t-seglabel { font-size: 0.7em; font-weight: 700; }
+.nitro-t-seglabel { font-size: 11px; font-weight: 700; }
 .nitro-t-modechip {
-    font-size: 0.74em;
+    font-size: 11px;
     font-weight: 700;
     padding: 4px 9px;
-    border-radius: 100px;
+    border-radius: 999px;
     background-color: rgba({{crust.rgb}}, 0.45);
     color: {{subtext0}};
 }
 .nitro-t-modechip:hover { background-color: {{surface1}}; color: {{text}}; }
-.nitro-t-modechip.nitro-t-on { background-color: rgba({{peach.rgb}}, 0.22); color: {{peach}}; }
-.nitro-t-mini { padding: 3px; border-radius: 6px; color: {{subtext0}}; }
+.nitro-t-modechip.nitro-t-on { background-color: rgba({{blue.rgb}}, 0.22); color: {{blue}}; }
+.nitro-t-mini { padding: 3px; border-radius: 8px; color: {{subtext0}}; }
 .nitro-t-mini:hover { background-color: {{surface1}}; }
 
-.nitro-t-name-small { font-size: 0.74em; }
-.nitro-t .nitro-t-value { font-size: 0.78em; }
+.nitro-t-name-small { font-size: 11px; }
+.nitro-t .nitro-t-value { font-size: 12px; }
 .nitro-t .nitro-gpuapps { padding-top: 4px; border-top-width: 0; }
 .nitro-t .nitro-gpuapps-row { padding: 3px 4px 3px 6px; }
 
 /* 1x1 de interruptor: cabe ícone, nome em duas linhas e o estado */
 .nitro-t-in.nitro-t-small { padding: 8px 9px; spacing: 1px; }
 .nitro-t-small .nitro-t-toggle-ic { width: 24px; height: 24px; border-radius: 8px; }
-.nitro-t-small .nitro-t-name { font-size: 0.7em; }
-.nitro-t-small .nitro-t-state { font-size: 0.64em; }
+.nitro-t-small .nitro-t-name { font-size: 11px; }
+.nitro-t-small .nitro-t-state { font-size: 10px; }

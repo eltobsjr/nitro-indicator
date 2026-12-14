@@ -266,7 +266,7 @@ class Indicator extends PanelMenu.Button {
 
         // ---- cartão do topo ----
         const head = new St.BoxLayout({style_class: 'nitro-head', x_expand: true});
-        this._avatar = new St.Icon({style_class: 'nitro-avatar', icon_size: 22});
+        this._avatar = new St.Icon({style_class: 'nitro-avatar', icon_size: 18});
         const titles = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true, y_align: Clutter.ActorAlign.CENTER});
         titles.add_child(new St.Label({text: machineName(), style_class: 'nitro-title'}));
         this._subtitle = new St.Label({style_class: 'nitro-sub'});
@@ -378,8 +378,12 @@ class Indicator extends PanelMenu.Button {
         // histórico de temperatura (3 min)
         this._historyBox = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, style_class: 'nitro-history', x_expand: true});
         const legend = new St.BoxLayout({style_class: 'nitro-history-legend', x_expand: true});
-        legend.add_child(new St.Label({text: '● CPU', style_class: 'nitro-legend-cpu'}));
-        legend.add_child(new St.Label({text: '● GPU', style_class: 'nitro-legend-gpu'}));
+        for (const [cls, name] of [['nitro-legend-cpu', 'CPU'], ['nitro-legend-gpu', 'GPU']]) {
+            const item = new St.BoxLayout({style_class: 'nitro-legend-item', y_align: Clutter.ActorAlign.CENTER});
+            item.add_child(new St.Widget({style_class: `nitro-legend-swatch ${cls}`, y_align: Clutter.ActorAlign.CENTER}));
+            item.add_child(new St.Label({text: name, style_class: 'nitro-legend-text', y_align: Clutter.ActorAlign.CENTER}));
+            legend.add_child(item);
+        }
         legend.add_child(new St.Widget({x_expand: true}));
         this._historyRange = new St.Label({style_class: 'nitro-note'});
         legend.add_child(this._historyRange);
@@ -683,7 +687,7 @@ class Indicator extends PanelMenu.Button {
         this._avatar.style_class = `nitro-avatar nitro-${mode?.cls ?? 'turbo'}`;
         this._subtitle.text = this._powerLine(ac);
         const activeMode = loadModes().find(m => m.id === this._modesSection.active);
-        this._pill.text = activeMode?.name ?? mode?.label() ?? (p ?? '—');
+        this._pill.text = String(activeMode?.name ?? mode?.label() ?? (p ?? '—')).toLocaleUpperCase();
         this._pill.style_class = `nitro-pill nitro-${mode?.cls ?? 'turbo'}`;
         for (const [id, tile] of this._tiles) {
             if (id === p)

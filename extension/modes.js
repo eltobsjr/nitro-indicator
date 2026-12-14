@@ -26,7 +26,7 @@ export class ModesSection {
         // barra do acordeão: a área que abre/fecha e, ao lado, a engrenagem (botões irmãos, não aninhados)
         const bar = new St.BoxLayout({style_class: 'nitro-accordion-bar', x_expand: true});
         const head = new St.BoxLayout({style_class: 'nitro-accordion-head', x_expand: true});
-        head.add_child(new St.Label({text: _('Modes'), style_class: 'nitro-accordion-title', y_align: Clutter.ActorAlign.CENTER}));
+        head.add_child(new St.Label({text: _('Modes').toLocaleUpperCase(), style_class: 'nitro-accordion-title', y_align: Clutter.ActorAlign.CENTER}));
         this._current = new St.Label({style_class: 'nitro-mode-pill', y_align: Clutter.ActorAlign.CENTER});
         this._current.clutter_text.ellipsize = ELLIPSIZE_END;
         head.add_child(this._current);
@@ -45,7 +45,7 @@ export class ModesSection {
             accessible_name: _('Edit modes…'), child: new St.Icon({gicon: gi('emblem-system-symbolic'), icon_size: 16})});
         gear.connect('clicked', () => this._onEdit());
         // a seta fica na ponta direita, alinhada com a do acordeão de periféricos
-        this._chevron = new St.Icon({icon_size: 14, style_class: 'nitro-accordion-chevron'});
+        this._chevron = new St.Icon({icon_size: 16, style_class: 'nitro-accordion-chevron'});
         const chevron = new St.Button({child: this._chevron, style_class: 'nitro-accordion-chevron-btn', can_focus: true,
             y_align: Clutter.ActorAlign.CENTER, accessible_name: _('Modes')});
         chevron.connect('clicked', flip);

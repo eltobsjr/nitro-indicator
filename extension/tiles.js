@@ -308,8 +308,13 @@ export function buildTile(id, size, ctx) {
         const r = root(false);
         const c = r.actor;
         const head = box('nitro-t-head', false);
-        head.add_child(text('nitro-legend-cpu', '● CPU'));
-        head.add_child(text('nitro-legend-gpu', ' ● GPU', {x_expand: true}));
+        for (const [cls, name] of [['nitro-legend-cpu', 'CPU'], ['nitro-legend-gpu', 'GPU']]) {
+            const item = box('nitro-legend-item', false);
+            item.add_child(new St.Widget({style_class: `nitro-legend-swatch ${cls}`, y_align: Clutter.ActorAlign.CENTER}));
+            item.add_child(text('nitro-legend-text', name));
+            head.add_child(item);
+        }
+        head.add_child(new St.Widget({x_expand: true}));
         const range = text('nitro-t-sub');
         head.add_child(range);
         c.add_child(head);

@@ -304,10 +304,10 @@ export class PeripheralsSection {
         this.actor = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, style_class: 'nitro-accordion', x_expand: true});
 
         const head = new St.BoxLayout({style_class: 'nitro-accordion-head', x_expand: true});
-        head.add_child(new St.Label({text: _('Peripherals'), style_class: 'nitro-accordion-title', x_expand: true, y_align: Clutter.ActorAlign.CENTER}));
+        head.add_child(new St.Label({text: _('Peripherals').toLocaleUpperCase(), style_class: 'nitro-accordion-title', x_expand: true, y_align: Clutter.ActorAlign.CENTER}));
         this._strip = new St.BoxLayout({style_class: 'nitro-periph-strip', y_align: Clutter.ActorAlign.CENTER});
         head.add_child(this._strip);
-        this._chevron = new St.Icon({icon_size: 14, style_class: 'nitro-accordion-chevron', y_align: Clutter.ActorAlign.CENTER});
+        this._chevron = new St.Icon({icon_size: 16, style_class: 'nitro-accordion-chevron', y_align: Clutter.ActorAlign.CENTER});
         head.add_child(this._chevron);
         this._toggle = new St.Button({child: head, style_class: 'nitro-accordion-button', x_expand: true, can_focus: true,
             accessible_name: _('Peripherals')});
