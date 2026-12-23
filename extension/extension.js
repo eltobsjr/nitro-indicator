@@ -123,6 +123,8 @@ class Indicator extends PanelMenu.Button {
         this._upower = null;
         this._onBattery = null;
         this._gpuCancel = null;
+        // respostas que chegam depois do destroy() são descartadas (o GNOME religa extensões em sequência)
+        this._cancela = new Gio.Cancellable();
         this._gpu = null;
         this._gpuAt = 0;
         this._history = [];
@@ -178,6 +180,8 @@ class Indicator extends PanelMenu.Button {
 
     // Timer de uma vez que some sozinho no destroy()
     _later(ms, fn) {
+        if (this._cancela.is_cancelled())
+            return;
         const id = GLib.timeout_add(GLib.PRIORITY_DEFAULT, ms, () => {
             this._timers.delete(id);
             fn();
@@ -730,20 +734,27 @@ class Indicator extends PanelMenu.Button {
             return;
         const cancel = new Gio.Cancellable();
         this._gpuCancel = cancel;
-        const timeout = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, GPU_TIMEOUT_S, () => {
+        let proc = null;
+        let timeout = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, GPU_TIMEOUT_S, () => {
+            timeout = 0;
             cancel.cancel();
+            proc?.force_exit();
             return GLib.SOURCE_REMOVE;
         });
         try {
-            const proc = Gio.Subprocess.new(['nvidia-smi',
+            proc = Gio.Subprocess.new(['nvidia-smi',
                 '--query-gpu=name,temperature.gpu,power.draw,clocks.gr,memory.used,memory.total,utilization.gpu,' +
                 'clocks_event_reasons.sw_thermal_slowdown,clocks_event_reasons.hw_thermal_slowdown,' +
                 'clocks_event_reasons.sw_power_cap,clocks_event_reasons.hw_power_brake_slowdown',
                 '--format=csv,noheader,nounits'], Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_SILENCE);
             proc.communicate_utf8_async(null, cancel, (p, res) => {
-                GLib.source_remove(timeout);
+                if (timeout)
+                    GLib.source_remove(timeout);
+                timeout = 0;
                 if (this._gpuCancel === cancel)
                     this._gpuCancel = null;
+                if (this._cancela.is_cancelled())
+                    return;
                 try {
                     const [, out] = p.communicate_utf8_finish(res);
                     const [name, ...rest] = out.trim().split(',').map(s => s.trim());
@@ -758,7 +769,8 @@ class Indicator extends PanelMenu.Button {
                 } catch {}
             });
         } catch {
-            GLib.source_remove(timeout);
+            if (timeout)
+                GLib.source_remove(timeout);
             this._gpuCancel = null;
         }
     }
@@ -985,7 +997,8 @@ class Indicator extends PanelMenu.Button {
                 try {
                     proxy.call_finish(res);
                 } catch {
-                    this._applyHelper(id, interactive);
+                    if (!this._cancela.is_cancelled())
+                        this._applyHelper(id, interactive);
                     return;
                 }
                 this._later(PPD_VERIFY_MS, () => {
@@ -999,6 +1012,8 @@ class Indicator extends PanelMenu.Button {
 
     _applyHelper(id, interactive) {
         execAsync(['pkexec', HELPER, id], (ok, msg, status) => {
+            if (this._cancela.is_cancelled())
+                return;
             if (ok)
                 this._applied(id, interactive);
             else if (interactive)
@@ -1035,12 +1050,12 @@ class Indicator extends PanelMenu.Button {
     _watchPower() {
         const bus = Gio.BusType.SYSTEM;
         const flags = Gio.DBusProxyFlags.DO_NOT_AUTO_START;
-        Gio.DBusProxy.new_for_bus(bus, flags, null, PPD.name, PPD.path, PPD.iface, null, (_o, res) => {
+        Gio.DBusProxy.new_for_bus(bus, flags, null, PPD.name, PPD.path, PPD.iface, this._cancela, (_o, res) => {
             try {
                 this._ppd = Gio.DBusProxy.new_for_bus_finish(res);
             } catch {}
         });
-        Gio.DBusProxy.new_for_bus(bus, flags, null, UPOWER.name, UPOWER.path, UPOWER.iface, null, (_o, res) => {
+        Gio.DBusProxy.new_for_bus(bus, flags, null, UPOWER.name, UPOWER.path, UPOWER.iface, this._cancela, (_o, res) => {
             try {
                 this._upower = Gio.DBusProxy.new_for_bus_finish(res);
             } catch {
@@ -1061,7 +1076,7 @@ class Indicator extends PanelMenu.Button {
     // Bateria (limite de carga pelo UPower, quando ele reconhece) e DisplayDevice (consumo e tempo restante)
     _watchUpowerDevices() {
         const dev = (path, cb) => Gio.DBusProxy.new_for_bus(Gio.BusType.SYSTEM, Gio.DBusProxyFlags.NONE, null,
-            UPOWER.name, path, 'org.freedesktop.UPower.Device', null, (_o, res) => {
+            UPOWER.name, path, 'org.freedesktop.UPower.Device', this._cancela, (_o, res) => {
                 try {
                     cb(Gio.DBusProxy.new_for_bus_finish(res));
                 } catch {}
@@ -1165,7 +1180,9 @@ class Indicator extends PanelMenu.Button {
         execAsync(argv, (ok, msg, status) => {
             if (ok)
                 this._ext.saveState(FAN_FILE, id);
-            else if (interactive)
+            if (this._cancela.is_cancelled())
+                return;
+            if (!ok && interactive)
                 this._showError(status === 126 ? _('Authorization cancelled.') : `${_('Could not change the fans')}${msg ? `: ${msg}` : '.'}`);
             if (this.menu.isOpen)
                 this._refreshMenu();
@@ -1231,7 +1248,9 @@ class Indicator extends PanelMenu.Button {
         execAsync(['pkexec', BATTERY_HELPER, on ? 'on' : 'off'], (ok, msg, status) => {
             if (ok)
                 this._ext.saveState(BATTERY_FILE, on ? 'on' : 'off');
-            else if (interactive)
+            if (this._cancela.is_cancelled())
+                return;
+            if (!ok && interactive)
                 this._showError(status === 126 ? _('Authorization cancelled.') : `${_('Could not change the charge limit')}${msg ? `: ${msg}` : '.'}`);
             if (this.menu.isOpen)
                 this._refreshMenu();
@@ -1244,6 +1263,8 @@ class Indicator extends PanelMenu.Button {
         this._hideError();
         this._modesSection.setBusy(id);
         execAsync([MODE_BIN, 'toggle', id], (ok, msg) => {
+            if (this._cancela.is_cancelled())
+                return;
             this._modesSection.setBusy(null);
             this._modesSection.setActive(activeModeId());
             if (!ok)
@@ -1276,7 +1297,7 @@ class Indicator extends PanelMenu.Button {
     _watchGameMode() {
         Gio.DBusProxy.new_for_bus(Gio.BusType.SESSION,
             Gio.DBusProxyFlags.DO_NOT_AUTO_START, null,
-            GAMEMODE.name, GAMEMODE.path, GAMEMODE.iface, null, (_o, res) => {
+            GAMEMODE.name, GAMEMODE.path, GAMEMODE.iface, this._cancela, (_o, res) => {
                 try {
                     this._gm = Gio.DBusProxy.new_for_bus_finish(res);
                 } catch {
@@ -1345,6 +1366,7 @@ class Indicator extends PanelMenu.Button {
     }
 
     destroy() {
+        this._cancela.cancel();
         this._onMenuOpen(false);
         this._menuInput(false);
         this._periph?.destroy();

@@ -27,6 +27,8 @@ de instalar ou atualizar (o `install.sh` não recarrega o Shell).
 
 ### Tema e opções (escolhidos na instalação)
 
+> **Tema:** a extensão tem dois desenhos, Moldura (padrão) e Clássico. A troca é feita nas Preferências, em "Tema", e vale na hora. As escolhas de paleta abaixo valem para o Clássico.
+
 O `./install.sh` pergunta no terminal, antes de copiar qualquer coisa:
 
 - **Paleta**: Catppuccin Macchiato (padrão), Frappé ou Mocha, com uma prévia em cores.

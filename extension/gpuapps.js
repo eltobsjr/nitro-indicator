@@ -157,6 +157,8 @@ export class GpuApps {
 
     _kill(p, signal) {
         execAsync([this._bin, 'kill', String(p.pid), p.comm, signal], (ok, msg) => {
+            if (!this.list)
+                return;
             if (!ok && msg)
                 this._onError(msg);
             if (ok && signal === 'term')

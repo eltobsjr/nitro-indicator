@@ -12,6 +12,7 @@ import {
     ITEMS, GROUPS, PRESETS, PANEL_ITEMS, ALL_PANEL, COLS, sizeOf, parseItems, serialize, drop, remove, resize,
     firstFree, cleanPanel, sameItems, parseSaved, serializeSaved, saveNamed, renameNamed,
 } from './layout.js';
+import {tinge} from './tema-prefs.js';
 
 // Peças com título que dá para esconder
 const TITLED = ['profile', 'fans', 'sensors'];
@@ -86,6 +87,9 @@ const CSS = `
 .lab-group { font-size: 0.72em; font-weight: 700; letter-spacing: 0.06em; opacity: 0.6; margin-top: 4px; }
 .lab-sizes { font-size: 0.75em; opacity: 0.6; }
 `;
+
+// cor de fábrica → a do tema, em partes de 0 a 1
+const rgb = hex => [1, 3, 5].map(i => parseInt(tinge(hex).slice(i, i + 2), 16) / 255);
 
 function label(text, cls, extra = {}) {
     return new Gtk.Label({label: text, css_classes: cls ? cls.split(' ') : [], xalign: 0, ...extra});
@@ -175,8 +179,8 @@ function drawPiece(_, id, variant, titleOn) {
         const c = vbox(2, 'lab-card');
         c.append(label('● CPU  ● GPU', 'lab-dim'));
         c.append(chart(variant === 'short' ? 20 : 40, [
-            [[0.96, 0.66, 0.5], [[0, 0.6], [0.2, 0.55], [0.4, 0.35], [0.6, 0.4], [0.8, 0.2], [1, 0.25]]],
-            [[0.65, 0.85, 0.58], [[0, 0.8], [0.3, 0.75], [0.6, 0.7], [1, 0.65]]],
+            [rgb('#f5a97f'), [[0, 0.6], [0.2, 0.55], [0.4, 0.35], [0.6, 0.4], [0.8, 0.2], [1, 0.25]]],
+            [rgb('#a6da95'), [[0, 0.8], [0.3, 0.75], [0.6, 0.7], [1, 0.65]]],
         ]));
         box.append(c);
         break;
@@ -238,7 +242,7 @@ function drawPiece(_, id, variant, titleOn) {
         h.append(label(_('Fan curve'), 'lab-card-title', {hexpand: true}));
         h.append(label(_('Edit'), 'lab-chip'));
         c.append(h);
-        c.append(chart(34, [[[0.96, 0.66, 0.5], [[0, 0.75], [0.29, 0.75], [0.43, 0.65], [0.57, 0.45], [0.71, 0.2], [0.83, 0.02], [1, 0.02]]]]));
+        c.append(chart(34, [[rgb('#f5a97f'), [[0, 0.75], [0.29, 0.75], [0.43, 0.65], [0.57, 0.45], [0.71, 0.2], [0.83, 0.02], [1, 0.02]]]]));
         box.append(c);
         break;
     }
@@ -269,7 +273,7 @@ function drawTile(_, id, size) {
         const f = new Gtk.Box({css_classes: ['lab-bar-fill']});
         f.set_size_request(Math.round(frac * 60), -1);
         const css = new Gtk.CssProvider();
-        css.load_from_string(`box { background: ${color}; }`);
+        css.load_from_string(`box { background: ${tinge(color)}; }`);
         f.get_style_context().add_provider(css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
         track.append(f);
         t.append(track);
@@ -304,7 +308,7 @@ function drawTile(_, id, size) {
         if (size === '1x1')
             meter(0.65, '#a6da95');
         else
-            spark(id === 'cpu' ? [0.96, 0.66, 0.5] : [0.65, 0.85, 0.58], id === 'cpu' ? CPU : GPU);
+            spark(id === 'cpu' ? rgb('#f5a97f') : rgb('#a6da95'), id === 'cpu' ? CPU : GPU);
         break;
     case 'fan1':
     case 'fan2':
@@ -376,11 +380,11 @@ function drawTile(_, id, size) {
         break;
     case 'history':
         lbl('● CPU  ● GPU');
-        spark([0.96, 0.66, 0.5], CPU);
+        spark(rgb('#f5a97f'), CPU);
         break;
     case 'curve':
         lbl(_('Fan curve'));
-        spark([0.96, 0.66, 0.5], [0.25, 0.25, 0.35, 0.55, 0.8, 1, 1]);
+        spark(rgb('#f5a97f'), [0.25, 0.25, 0.35, 0.55, 0.8, 1, 1]);
         sub('50° 25% → 88° 100%');
         break;
     case 'modes': {
@@ -433,7 +437,7 @@ function drawTile(_, id, size) {
 // Monta a página. settings: GSettings da extensão; _: gettext; Adw: o módulo (para os grupos)
 export function buildLab(page, settings, _, Adw) {
     const css = new Gtk.CssProvider();
-    css.load_from_string(CSS);
+    css.load_from_string(tinge(CSS));
     Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
 
     const catalog = Object.fromEntries(ITEMS(_).map(i => [i.id, i]));

@@ -541,3 +541,32 @@
 .nitro-t-small .nitro-t-toggle-ic { width: 24px; height: 24px; border-radius: 8px; }
 .nitro-t-small .nitro-t-name { font-size: 11px; }
 .nitro-t-small .nitro-t-state { font-size: 10px; }
+
+/* @tema moldura */
+/* Só aparência, com as mesmas peças do Clássico. Gerado por eltob-ui/scripts/desenho.py: mude lá. */
+.nitro-title { font-size: 18px; }
+.nitro-sub, .nitro-note, .nitro-mode-pill, .nitro-legend-text { font-size: 13px; }
+.nitro-section-title, .nitro-accordion-title { font-size: 13px; letter-spacing: 0; }
+.nitro-avatar { border-radius: 14px; }
+.nitro-section, .nitro-tile, .nitro-history, .nitro-accordion-bar, .nitro-tester-card, .nitro-piece-card, .nitro-sensor-line, .nitro-t { background-color: rgba({{veu.rgb}}, 0.07); border: 1px solid transparent; border-radius: 18px; }
+.nitro-toggle, .nitro-accordion-button, .nitro-t-button { background-color: rgba({{veu.rgb}}, 0.07); border: 1px solid transparent; border-radius: 18px; }
+.nitro-toggle:hover, .nitro-accordion-button:hover, .nitro-t-button:hover { background-color: rgba({{veu.rgb}}, 0.12); }
+.nitro-toggle:focus, .nitro-accordion-button:focus, .nitro-t-button:focus { border-color: {{accent}}; }
+.nitro-seg { background-color: rgba({{veu.rgb}}, 0.07); border-radius: 14px; }
+.nitro-seg-btn { border-radius: 11px; color: {{text}}; }
+.nitro-seg-btn:hover { background-color: rgba({{veu.rgb}}, 0.12); color: {{text}}; }
+.nitro-seg-btn:focus { background-color: rgba({{veu.rgb}}, 0.12); }
+.nitro-seg-btn:checked { background-color: {{accent}}; color: {{accent_ink}}; border-color: transparent; }
+.nitro-addmode, .nitro-gpuapps-btn, .nitro-chipbtn, .nitro-gpuapps-pill { background-color: rgba({{veu.rgb}}, 0.09); border-radius: 14px; }
+.nitro-addmode:hover, .nitro-gpuapps-btn:hover, .nitro-chipbtn:hover, .nitro-gpuapps-pill:hover { background-color: rgba({{veu.rgb}}, 0.17); }
+.nitro-addmode:focus, .nitro-gpuapps-btn:focus, .nitro-chipbtn:focus, .nitro-gpuapps-pill:focus { box-shadow: inset 0 0 0 2px {{accent}}; }
+.nitro-gpuapps-force { background-color: rgba({{red.rgb}}, 0.16); color: {{red}}; }
+.nitro-gpuapps-force:hover { background-color: rgba({{red.rgb}}, 0.26); }
+.nitro-modeline, .nitro-accordion-hit { border-radius: 14px; }
+.nitro-modeline:hover, .nitro-accordion-hit:hover { background-color: rgba({{veu.rgb}}, 0.12); }
+.nitro-gear, .nitro-accordion-chevron-btn, .nitro-gpuapps-all { border-radius: 11px; }
+.nitro-gear:hover, .nitro-accordion-chevron-btn:hover, .nitro-gpuapps-all:hover { background-color: rgba({{veu.rgb}}, 0.17); color: {{text}}; }
+.nitro-chip, .nitro-periph-chip, .nitro-more-count, .nitro-gpuapps-row { background-color: rgba({{veu.rgb}}, 0.09); }
+.nitro-modeline:checked { background-color: rgba({{accent.rgb}}, 0.16); color: {{accent}}; }
+.nitro-periph-chip:active { background-color: {{green}}; }
+/* @fim */
