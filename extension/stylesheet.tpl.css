@@ -1,3 +1,4 @@
+/* @id nitro */
 /* ---- painel ---- */
 .nitro-panel { spacing: 4px; }
 .nitro-panel-label { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; font-feature-settings: "tnum"; color: {{text}}; }

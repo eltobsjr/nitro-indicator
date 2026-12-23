@@ -11,6 +11,7 @@ import {initStore, loadModes, saveModes, modeFields, newModeId, summary, POWER, 
 import {
     readText, execAsync, findHwmon, fanBackend, gamemodeState, setGamemode, batteryLimitFile, ppdIntegrated, loadCurve, DEFAULT_CURVE,
 } from './utils.js';
+import {grupoTema} from './tema-prefs.js';
 
 const FAN_HELPER = '/usr/local/bin/nitro-fan';
 
@@ -94,6 +95,8 @@ export default class NitroPreferences extends ExtensionPreferences {
 
     _generalPage() {
         const page = new Adw.PreferencesPage({title: _('General'), icon_name: 'preferences-system-symbolic'});
+
+        page.add(grupoTema('nitro'));
 
         const panel = new Adw.PreferencesGroup({title: _('Keyboard')});
         const key = new Adw.SwitchRow({title: _('NitroSense key'), subtitle: _('Toggles between Performance and the previous profile')});

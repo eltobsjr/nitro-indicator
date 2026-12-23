@@ -22,6 +22,8 @@ import {followPanelOrientation} from './vertical.js';
 import {InputWatcher, PeripheralsSection, PeripheralsDialog, describeClutterEvent, listInputDevices, KIND_ICON} from './peripherals.js';
 import {initStore, loadModes, activeModeId} from './store.js';
 import {gi} from './glassicons.js';
+import {Tema} from './tema.js';
+import {painel} from './painel.js';
 import {
     readText, readInt, writeText, execAsync, findHwmon, findNvidia, findPowerSupply, onAc, machineName,
     fanBackend, fanState, batteryLimitFile, PPD_OF, ppdIntegrated, gamemodeState, setGamemode, loadCurve,
@@ -1367,7 +1369,9 @@ export default class NitroExtension extends Extension {
     enable() {
         initStore(this.path);
         this._settings = this.getSettings();
+        this._tema = new Tema('nitro');
         this._indicator = new Indicator(this);
+        this._indicator.eltobPainel = p => painel(this._indicator, p, () => this._tema?.nome !== 'atual');
         Main.panel.addToStatusArea(this.uuid, this._indicator);
         this._panelTimer = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, PANEL_REFRESH_S,
             () => this._indicator._refreshPanel());
@@ -1420,6 +1424,8 @@ export default class NitroExtension extends Extension {
         }
         this._indicator?.destroy();
         this._indicator = null;
+        this._tema?.destroy();
+        this._tema = null;
         this._settings = null;
     }
 
