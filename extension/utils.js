@@ -30,7 +30,8 @@ export function writeText(path, text) {
 // Roda um comando sem travar o Shell; cb(ok, mensagem, status)
 export function execAsync(argv, cb) {
     try {
-        const proc = Gio.Subprocess.new(argv, Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE);
+        // INHERIT_FDS: sem ele o GLib copia o GNOME inteiro (fork) e a tela para uns 11 ms a cada programa; com ele, 0,4 ms
+        const proc = Gio.Subprocess.new(argv, Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE | Gio.SubprocessFlags.INHERIT_FDS);
         proc.communicate_utf8_async(null, null, (p, res) => {
             let out = '', err = '';
             try {

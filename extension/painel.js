@@ -80,7 +80,7 @@ export function painel(ind, p, ativo) {
             ind._apply(id, true);
             s.marca(id);
         });
-        return [s, () => s.marca(ind._pending ?? ind._readProfile())];
+        return [s, () => s.marca(ind._pending ?? ind._askProfile())];
     };
     const vento = () => {
         const s = p.seletor(VENTO, null, id => {

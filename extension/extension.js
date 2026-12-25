@@ -606,8 +606,36 @@ class Indicator extends PanelMenu.Button {
         return !!this._nvidia && readText(`${this._nvidia}/power/runtime_status`) === 'active';
     }
 
+    // Ler o perfil pergunta ao firmware e leva ~5 ms: de rotina, a leitura é feita fora da tela e vale na volta.
+    // Devolve o último valor conhecido.
+    _askProfile() {
+        if (this._current === null)
+            return this._readProfile();
+        if (!this._askingProfile) {
+            this._askingProfile = true;
+            const antes = this._current, troca = this._pending;
+            Gio.File.new_for_path(PROFILE_FILE).load_contents_async(this._cancela, (f, res) => {
+                this._askingProfile = false;
+                let p = null;
+                try {
+                    p = new TextDecoder().decode(f.load_contents_finish(res)[1]).trim();
+                } catch {}
+                // trocaram de perfil no meio da leitura: ela já não vale
+                if (this._cancela.is_cancelled() || !p || this._current !== antes || this._pending !== troca)
+                    return;
+                this._gotProfile(p);
+                if (this._current !== antes)
+                    this._refresh();
+            });
+        }
+        return this._current;
+    }
+
     _readProfile() {
-        const p = readText(PROFILE_FILE);
+        return this._gotProfile(readText(PROFILE_FILE));
+    }
+
+    _gotProfile(p) {
         if (p && p !== this._current) {
             const first = this._current === null;
             // durante uma troca nossa (ex.: Silencioso passa por Equilibrado no PPD) o que aparece no meio não conta
@@ -636,7 +664,7 @@ class Indicator extends PanelMenu.Button {
     }
 
     _refreshPanel() {
-        const p = this._readProfile();
+        const p = this._askProfile();
         const mode = MODES.find(m => m.id === p);
         this._panelIcon.gicon = gi(mode?.icon ?? 'power-profile-balanced-symbolic');
         this._panelIcon.style_class = `system-status-icon nitro-panel-icon nitro-${mode?.cls ?? 'turbo'}`;
@@ -746,7 +774,8 @@ class Indicator extends PanelMenu.Button {
                 '--query-gpu=name,temperature.gpu,power.draw,clocks.gr,memory.used,memory.total,utilization.gpu,' +
                 'clocks_event_reasons.sw_thermal_slowdown,clocks_event_reasons.hw_thermal_slowdown,' +
                 'clocks_event_reasons.sw_power_cap,clocks_event_reasons.hw_power_brake_slowdown',
-                '--format=csv,noheader,nounits'], Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_SILENCE);
+                '--format=csv,noheader,nounits'],
+            Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_SILENCE | Gio.SubprocessFlags.INHERIT_FDS);  // ver utils.js
             proc.communicate_utf8_async(null, cancel, (p, res) => {
                 if (timeout)
                     GLib.source_remove(timeout);
